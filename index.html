@@ -1,0 +1,1368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Good Eats – Healthy Meal Preps</title>
+  <link href="https://fonts.googleapis.com/css2?family=Karla:wght@300;400;500;600;700;800&family=Playfair+Display+SC:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:       #0A2463;
+      --navy-mid:   #1B3A6B;
+      --navy-dk:    #071847;
+      --orange:     #E85D04;
+      --orange-lt:  #FB8500;
+      --white:      #FFFFFF;
+      --warm-white: #FFFDF9;
+      --bg:         #F4F1EC;
+      --gray:       #6B7280;
+      --lgray:      #E2DBD0;
+      --blue:       #3B82F6;
+      --green:      #16A34A;
+      --power:      #EA580C;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Karla', sans-serif;
+      background: var(--bg);
+      color: var(--navy);
+      padding-bottom: 130px;
+    }
+
+    /* ═══════════════════════════════
+       STICKY ORDER BAR
+    ═══════════════════════════════ */
+    #sticky-bar {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      background: rgba(7, 24, 71, .97);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      z-index: 999;
+      box-shadow: 0 -2px 40px rgba(0,0,0,.45);
+      border-top: 1px solid rgba(255,255,255,.07);
+    }
+
+    .bar-deadline {
+      background: var(--orange);
+      text-align: center;
+      padding: 7px 16px;
+      font-size: .66rem;
+      font-weight: 700;
+      letter-spacing: .9px;
+      text-transform: uppercase;
+      color: #fff;
+    }
+
+    .bar-body {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      flex-wrap: wrap;
+    }
+
+    .bar-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .bar-pill {
+      font-size: .63rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 20px;
+      white-space: nowrap;
+      background: rgba(255,255,255,.07);
+      color: rgba(255,255,255,.38);
+      letter-spacing: .3px;
+    }
+    .bar-pill.lit {
+      background: rgba(232,93,4,.22);
+      color: var(--orange-lt);
+      border: 1px solid rgba(232,93,4,.35);
+    }
+
+    .bar-total {
+      font-size: .88rem;
+      font-weight: 800;
+      color: var(--orange-lt);
+      white-space: nowrap;
+    }
+
+    .bar-btn {
+      background: var(--orange);
+      color: #fff;
+      font-family: 'Karla', sans-serif;
+      font-size: .7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .7px;
+      padding: 10px 18px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background .2s, transform .15s;
+      flex-shrink: 0;
+    }
+    .bar-btn:hover { background: var(--orange-lt); transform: translateY(-1px); }
+
+    /* ═══════════════════════════════
+       HERO
+    ═══════════════════════════════ */
+    .hero {
+      background: var(--navy-dk);
+      color: #fff;
+      padding: 52px 24px 50px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 55% at 50% -5%, rgba(232,93,4,.18) 0%, transparent 65%),
+        radial-gradient(ellipse 50% 70% at 85% 110%, rgba(27,58,107,.75) 0%, transparent 55%);
+      pointer-events: none;
+    }
+
+    /* Decorative ring — top right */
+    .hero-deco {
+      position: absolute;
+      top: -90px; right: -70px;
+      width: 320px; height: 320px;
+      border-radius: 50%;
+      border: 1px solid rgba(232,93,4,.1);
+      pointer-events: none;
+    }
+    .hero-deco::after {
+      content: '';
+      position: absolute;
+      inset: 30px;
+      border-radius: 50%;
+      border: 1px solid rgba(232,93,4,.07);
+    }
+
+    /* Decorative dot grid — bottom left */
+    .hero-dots {
+      position: absolute;
+      bottom: -10px; left: -10px;
+      width: 140px; height: 140px;
+      background-image: radial-gradient(circle, rgba(251,133,0,.2) 1px, transparent 1px);
+      background-size: 16px 16px;
+      pointer-events: none;
+    }
+
+    .hero > *:not(.hero-deco):not(.hero-dots) { position: relative; z-index: 1; }
+
+    .logo-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .logo-box {
+      width: 66px; height: 66px;
+      background: var(--orange);
+      border-radius: 20px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      box-shadow:
+        0 8px 32px rgba(232,93,4,.45),
+        inset 0 1px 0 rgba(255,255,255,.2);
+    }
+    .logo-box svg {
+      width: 36px; height: 36px;
+      stroke: #fff;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .logo-text { text-align: left; }
+
+    .brand-name {
+      font-family: 'Playfair Display SC', serif;
+      font-size: clamp(1.6rem, 5.5vw, 2.2rem);
+      font-weight: 700;
+      color: var(--orange-lt);
+      line-height: 1;
+    }
+
+    .brand-est {
+      font-size: .63rem;
+      font-weight: 600;
+      letter-spacing: 2.8px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.35);
+      margin-top: 6px;
+    }
+
+    .tagline {
+      font-family: 'Playfair Display SC', serif;
+      font-size: clamp(1.2rem, 4.5vw, 1.6rem);
+      font-weight: 400;
+      line-height: 1.45;
+      margin: 18px 0 26px;
+      color: rgba(255,255,255,.9);
+    }
+    .tagline em {
+      color: var(--orange-lt);
+      font-style: italic;
+    }
+
+    .badges {
+      display: flex; flex-wrap: wrap;
+      justify-content: center; gap: 8px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1.5px solid rgba(251,133,0,.35);
+      border-radius: 30px;
+      padding: 6px 14px;
+      font-size: .66rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .4px;
+      background: rgba(255,255,255,.05);
+      backdrop-filter: blur(6px);
+    }
+    .badge svg {
+      width: 12px; height: 12px;
+      stroke: var(--orange-lt);
+      fill: none;
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+
+    /* ═══════════════════════════════
+       SECTION SHELL
+    ═══════════════════════════════ */
+    .sec-head {
+      background: var(--navy);
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      border-left: 4px solid var(--orange);
+    }
+
+    .step-circle {
+      width: 32px; height: 32px;
+      background: var(--orange);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: .8rem; font-weight: 800; color: #fff;
+      flex-shrink: 0;
+      box-shadow: 0 3px 10px rgba(232,93,4,.4);
+    }
+
+    .step-circle-icon {
+      width: 32px; height: 32px;
+      background: rgba(255,255,255,.1);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .step-circle-icon svg {
+      width: 16px; height: 16px;
+      stroke: var(--orange-lt);
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .sec-title {
+      font-family: 'Playfair Display SC', serif;
+      font-size: .88rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .sec-opt {
+      margin-left: auto;
+      background: rgba(255,255,255,.1);
+      color: rgba(255,255,255,.45);
+      font-size: .59rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .6px;
+      padding: 3px 10px;
+      border-radius: 20px;
+    }
+
+    .sec-body {
+      background: var(--warm-white);
+      padding: 22px 18px 26px;
+    }
+    .sec-body-alt { background: var(--bg); }
+
+    /* ═══════════════════════════════
+       STEP 1 — STYLE CARDS
+    ═══════════════════════════════ */
+    .style-grid {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 14px;
+    }
+    @media (max-width: 520px) {
+      .style-grid { grid-template-columns: 1fr; }
+    }
+
+    .style-card {
+      background: var(--warm-white);
+      border: 2px solid var(--lgray);
+      border-radius: 20px;
+      padding: 24px 16px 20px;
+      cursor: pointer;
+      text-align: center;
+      transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+      user-select: none;
+      box-shadow: 0 2px 10px rgba(0,0,0,.05);
+    }
+    .style-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 32px rgba(0,0,0,.1);
+    }
+
+    .style-card[data-color="blue"]  { --cc: var(--blue);  --cc-bg: rgba(59,130,246,.09); --cc-glow: rgba(59,130,246,.2); }
+    .style-card[data-color="green"] { --cc: var(--green); --cc-bg: rgba(22,163,74,.09);  --cc-glow: rgba(22,163,74,.2); }
+    .style-card[data-color="power"] { --cc: var(--power); --cc-bg: rgba(234,88,12,.09);  --cc-glow: rgba(234,88,12,.2); }
+
+    .style-card.sel {
+      border-color: var(--cc);
+      box-shadow: 0 0 0 4px var(--cc-glow), 0 12px 32px rgba(0,0,0,.1);
+    }
+
+    .style-ring {
+      width: 74px; height: 74px;
+      border-radius: 50%;
+      border: 2px solid var(--cc);
+      background: var(--cc-bg);
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 14px;
+      transition: background .22s, border-color .22s;
+    }
+    .style-ring svg {
+      width: 30px; height: 30px;
+      stroke: var(--cc);
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transition: stroke .22s;
+    }
+
+    .style-card.sel .style-ring {
+      background: var(--cc);
+    }
+    .style-card.sel .style-ring svg { stroke: #fff; }
+
+    .sc-title {
+      font-family: 'Playfair Display SC', serif;
+      font-size: .86rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 7px;
+      transition: color .22s;
+    }
+    .style-card.sel .sc-title { color: var(--cc); }
+
+    .sc-desc {
+      font-size: .72rem;
+      color: var(--gray);
+      line-height: 1.65;
+      font-weight: 400;
+    }
+
+    /* ═══════════════════════════════
+       STEP 2 — PLAN CARDS
+    ═══════════════════════════════ */
+    .plan-grid {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 14px;
+    }
+    @media (max-width: 520px) {
+      .plan-grid { grid-template-columns: 1fr; }
+    }
+
+    .plan-card {
+      background: var(--warm-white);
+      border: 2px solid var(--lgray);
+      border-radius: 20px;
+      padding: 26px 16px 20px;
+      cursor: pointer;
+      text-align: center;
+      position: relative;
+      transition: transform .22s, box-shadow .22s, border-color .22s;
+      user-select: none;
+      box-shadow: 0 2px 10px rgba(0,0,0,.05);
+    }
+    .plan-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 32px rgba(0,0,0,.1);
+    }
+    .plan-card.sel {
+      border-color: var(--orange);
+      box-shadow:
+        0 0 0 4px rgba(232,93,4,.15),
+        0 12px 32px rgba(232,93,4,.14);
+      background: linear-gradient(160deg, #fff8f2, var(--warm-white));
+    }
+
+    .plan-rib {
+      position: absolute;
+      top: -12px; left: 50%;
+      transform: translateX(-50%);
+      font-size: .59rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .5px;
+      padding: 3px 13px;
+      border-radius: 20px;
+      color: #fff;
+      white-space: nowrap;
+    }
+    .rib-red  { background: #DC2626; }
+    .rib-navy { background: var(--navy); }
+
+    .plan-num {
+      font-family: 'Playfair Display SC', serif;
+      font-size: clamp(2.8rem, 7vw, 3.8rem);
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1;
+      transition: color .22s;
+    }
+    .plan-card.sel .plan-num { color: var(--orange); }
+
+    .plan-meals-lbl {
+      font-size: .59rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--gray);
+      margin-bottom: 10px;
+    }
+
+    .plan-divider {
+      width: 30px; height: 2px;
+      background: var(--lgray);
+      border-radius: 2px;
+      margin: 0 auto 10px;
+      transition: background .22s;
+    }
+    .plan-card.sel .plan-divider { background: var(--orange); }
+
+    .plan-name-lbl {
+      font-family: 'Playfair Display SC', serif;
+      font-size: .84rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 5px;
+    }
+
+    .plan-price-lbl {
+      font-size: .7rem;
+      font-weight: 600;
+      color: var(--orange);
+    }
+
+    /* ═══════════════════════════════
+       STEP 3 — BREAKFAST BUTTONS
+    ═══════════════════════════════ */
+    .bfast-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .bfast-btn {
+      flex: 1;
+      min-width: 90px;
+      background: var(--warm-white);
+      border: 2px solid var(--lgray);
+      border-radius: 16px;
+      padding: 16px 10px;
+      cursor: pointer;
+      font-family: 'Karla', sans-serif;
+      text-align: center;
+      transition: all .2s;
+      user-select: none;
+      box-shadow: 0 1px 4px rgba(0,0,0,.04);
+    }
+    .bfast-btn:hover {
+      border-color: var(--orange-lt);
+      background: #fff6ee;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(0,0,0,.09);
+    }
+    .bfast-btn.sel {
+      background: var(--orange);
+      border-color: var(--orange);
+      box-shadow: 0 6px 22px rgba(232,93,4,.35);
+    }
+
+    .bb-num {
+      font-family: 'Playfair Display SC', serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--navy);
+      display: block;
+      line-height: 1;
+    }
+    .bfast-btn.sel .bb-num { color: #fff; }
+
+    .bb-none-icon {
+      display: block;
+      width: 28px; height: 28px;
+      margin: 0 auto;
+      stroke: var(--gray);
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+    }
+    .bfast-btn.sel .bb-none-icon { stroke: rgba(255,255,255,.8); }
+
+    .bb-label {
+      font-size: .6rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .6px;
+      color: var(--gray);
+      display: block;
+      margin-top: 4px;
+    }
+    .bfast-btn.sel .bb-label { color: rgba(255,255,255,.75); }
+
+    .bb-price {
+      font-size: .76rem;
+      font-weight: 700;
+      color: var(--orange);
+      display: block;
+      margin-top: 5px;
+    }
+    .bfast-btn.sel .bb-price { color: rgba(255,255,255,.9); }
+
+    /* ═══════════════════════════════
+       UPGRADES
+    ═══════════════════════════════ */
+    .upg-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .upg-btn {
+      background: var(--warm-white);
+      border: 2px solid var(--lgray);
+      border-radius: 18px;
+      padding: 22px 16px;
+      cursor: pointer;
+      font-family: 'Karla', sans-serif;
+      text-align: center;
+      transition: all .2s;
+      user-select: none;
+      box-shadow: 0 1px 4px rgba(0,0,0,.04);
+    }
+    .upg-btn:hover {
+      border-color: var(--orange-lt);
+      background: #fff6ee;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 22px rgba(0,0,0,.09);
+    }
+    .upg-btn.sel {
+      background: var(--navy);
+      border-color: var(--navy);
+      box-shadow: 0 8px 24px rgba(10,36,99,.3);
+    }
+
+    .ub-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px; height: 44px;
+      border-radius: 12px;
+      background: rgba(232,93,4,.08);
+      margin: 0 auto 10px;
+      transition: background .2s;
+    }
+    .ub-icon svg {
+      width: 22px; height: 22px;
+      stroke: var(--orange);
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transition: stroke .2s;
+    }
+    .upg-btn.sel .ub-icon { background: rgba(255,255,255,.1); }
+    .upg-btn.sel .ub-icon svg { stroke: var(--orange-lt); }
+
+    .ub-name {
+      font-family: 'Playfair Display SC', serif;
+      font-size: .82rem;
+      font-weight: 700;
+      color: var(--navy);
+      display: block;
+      margin-bottom: 4px;
+    }
+    .upg-btn.sel .ub-name { color: #fff; }
+
+    .ub-add {
+      font-size: .76rem;
+      font-weight: 700;
+      color: var(--orange);
+      display: block;
+    }
+    .upg-btn.sel .ub-add { color: var(--orange-lt); }
+
+    /* ═══════════════════════════════
+       ORDER FORM
+    ═══════════════════════════════ */
+    .form-wrap { background: var(--navy); }
+
+    .form-banner {
+      background: var(--orange);
+      padding: 15px 20px;
+      display: flex; align-items: center; gap: 12px;
+    }
+    .form-banner-icon svg {
+      width: 22px; height: 22px;
+      stroke: #fff;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .form-banner-title {
+      font-family: 'Playfair Display SC', serif;
+      font-size: .9rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .form-inner { padding: 24px 18px 30px; }
+
+    .order-recap {
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.09);
+      border-radius: 16px;
+      padding: 16px 18px;
+      margin-bottom: 24px;
+    }
+    .recap-head {
+      font-size: .6rem;
+      text-transform: uppercase;
+      letter-spacing: 1.3px;
+      font-weight: 700;
+      color: rgba(255,255,255,.32);
+      margin-bottom: 12px;
+    }
+    .recap-items {
+      display: flex; flex-wrap: wrap; gap: 16px;
+    }
+    .ritem {
+      font-size: .7rem;
+      font-weight: 500;
+      color: rgba(255,255,255,.42);
+    }
+    .ritem b {
+      display: block;
+      font-weight: 800;
+      font-size: .82rem;
+      color: #fff;
+      margin-top: 2px;
+    }
+    .recap-est {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255,255,255,.08);
+      font-size: .76rem;
+      font-weight: 500;
+      color: rgba(255,255,255,.42);
+    }
+    .recap-est span {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--orange-lt);
+    }
+
+    .frow { display: grid; gap: 14px; margin-bottom: 14px; }
+    @media (min-width: 540px) { .frow-2 { grid-template-columns: 1fr 1fr; } }
+
+    .fg { display: flex; flex-direction: column; gap: 6px; }
+
+    label {
+      font-size: .66rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .7px;
+      color: rgba(255,255,255,.55);
+    }
+
+    input, select {
+      font-family: 'Karla', sans-serif;
+      font-size: .95rem;
+      font-weight: 500;
+      padding: 13px 14px;
+      border: 1.5px solid rgba(255,255,255,.14);
+      border-radius: 10px;
+      background: rgba(255,255,255,.07);
+      color: #fff;
+      outline: none;
+      width: 100%;
+      transition: border-color .2s, background .2s;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+    input::placeholder { color: rgba(255,255,255,.22); }
+    input:focus, select:focus {
+      border-color: var(--orange-lt);
+      background: rgba(255,255,255,.11);
+    }
+    select option { background: #0A2463; color: #fff; }
+
+    .btn-go {
+      width: 100%;
+      padding: 18px;
+      background: var(--orange);
+      color: #fff;
+      font-family: 'Karla', sans-serif;
+      font-size: .95rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1.3px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      box-shadow: 0 6px 28px rgba(232,93,4,.45);
+      transition: all .2s;
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .btn-go svg {
+      width: 18px; height: 18px;
+      stroke: #fff;
+      fill: none;
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .btn-go:hover {
+      background: var(--orange-lt);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 36px rgba(232,93,4,.55);
+    }
+
+    /* ═══════════════════════════════
+       CONFIRMATION
+    ═══════════════════════════════ */
+    .confirm-wrap {
+      display: none;
+      padding: 24px 18px 30px;
+      background: var(--navy);
+    }
+    .confirm-wrap.show { display: block; }
+
+    .confirm-card {
+      background: var(--warm-white);
+      border: 2.5px solid var(--orange);
+      border-radius: 22px;
+      padding: 36px 24px;
+      text-align: center;
+      box-shadow: 0 16px 48px rgba(232,93,4,.18);
+    }
+
+    .cf-icon-wrap {
+      width: 60px; height: 60px;
+      background: rgba(232,93,4,.1);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 16px;
+    }
+    .cf-icon-wrap svg {
+      width: 30px; height: 30px;
+      stroke: var(--orange);
+      fill: none;
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .cf-title {
+      font-family: 'Playfair Display SC', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+    .cf-msg {
+      font-size: .88rem;
+      color: var(--gray);
+      font-weight: 400;
+      line-height: 1.7;
+      margin-bottom: 24px;
+    }
+    .cf-msg strong { color: var(--orange); font-weight: 700; }
+
+    .cf-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 16px;
+      background: var(--orange);
+      color: #fff;
+      font-family: 'Karla', sans-serif;
+      font-size: .88rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .7px;
+      border-radius: 12px;
+      text-decoration: none;
+      transition: all .2s;
+      box-shadow: 0 6px 22px rgba(232,93,4,.35);
+    }
+    .cf-btn svg {
+      width: 18px; height: 18px;
+      stroke: #fff;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .cf-btn:hover { background: var(--orange-lt); transform: translateY(-2px); }
+
+    /* ═══════════════════════════════
+       FOOTER
+    ═══════════════════════════════ */
+    footer {
+      background: var(--navy-dk);
+      text-align: center;
+      padding: 22px 20px;
+      font-size: .72rem;
+      font-weight: 500;
+      color: rgba(255,255,255,.28);
+      border-top: 1px solid rgba(255,255,255,.05);
+    }
+    footer b { color: var(--orange-lt); font-weight: 700; }
+  </style>
+</head>
+<body>
+
+<!-- ══ HERO ══════════════════════════════════════════ -->
+<section class="hero">
+  <div class="hero-deco"></div>
+  <div class="hero-dots"></div>
+
+  <div class="logo-row">
+    <div class="logo-box">
+      <!-- utensils icon -->
+      <svg viewBox="0 0 24 24">
+        <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 002-2V2"/>
+        <path d="M7 2v20"/>
+        <path d="M21 15V2a5 5 0 00-5 5v6c0 1.1.9 2 2 2h3zm0 0v7"/>
+      </svg>
+    </div>
+    <div class="logo-text">
+      <div class="brand-name">Good Eats</div>
+      <div class="brand-est">Healthy Meal Preps · Est. 2017</div>
+    </div>
+  </div>
+
+  <div class="tagline">
+    Healthy Meals.<br>
+    <em>No Cooking. No Stress.</em>
+  </div>
+
+  <div class="badges">
+    <span class="badge">
+      <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+      Fresh Never Frozen
+    </span>
+    <span class="badge">
+      <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      Made Weekly
+    </span>
+    <span class="badge">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+      Built For Your Goals
+    </span>
+  </div>
+</section>
+
+
+<!-- ══ STEP 1 — MEAL STYLE ════════════════════════════ -->
+<div class="sec-head">
+  <div class="step-circle">1</div>
+  <div class="sec-title">Pick Your Meal Style</div>
+</div>
+<div class="sec-body">
+  <div class="style-grid">
+
+    <div class="style-card" data-color="blue" onclick="pickStyle(this,'Balanced')">
+      <div class="style-ring">
+        <!-- scale / balance icon -->
+        <svg viewBox="0 0 24 24">
+          <path d="M16 16l3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1z"/>
+          <path d="M2 16l3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1z"/>
+          <path d="M7 21h10"/>
+          <path d="M12 3v18"/>
+          <path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/>
+        </svg>
+      </div>
+      <div class="sc-title">Balanced</div>
+      <div class="sc-desc">Well-rounded lean proteins, complex carbs &amp; veggies. Great for steady energy all day.</div>
+    </div>
+
+    <div class="style-card" data-color="green" onclick="pickStyle(this,'Fat Loss')">
+      <div class="style-ring">
+        <!-- flame icon -->
+        <svg viewBox="0 0 24 24">
+          <path d="M8.5 14.5A2.5 2.5 0 0011 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 11-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 002.5 3z"/>
+        </svg>
+      </div>
+      <div class="sc-title">Fat Loss</div>
+      <div class="sc-desc">Lower carb, higher protein. Designed to support a caloric deficit without skimping on flavor.</div>
+    </div>
+
+    <div class="style-card" data-color="power" onclick="pickStyle(this,'Power')">
+      <div class="style-ring">
+        <!-- dumbbell icon -->
+        <svg viewBox="0 0 24 24">
+          <path d="M14.4 14.4L9.6 9.6"/>
+          <path d="M18.657 11.343l-1.414 1.414-1.414-1.414 1.414-1.414 1.414 1.414z"/>
+          <path d="M20.778 9.192l-1.414 1.414-2.828-2.828 1.414-1.414 2.828 2.828z"/>
+          <path d="M5.343 18.657l1.414-1.414 1.414 1.414-1.414 1.414-1.414-1.414z"/>
+          <path d="M3.222 14.808l1.414-1.414 2.828 2.828-1.414 1.414-2.828-2.828z"/>
+        </svg>
+      </div>
+      <div class="sc-title">Power</div>
+      <div class="sc-desc">High protein, bigger portions for athletes and lifters who train hard and recover harder.</div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ══ STEP 2 — WEEK PLAN ════════════════════════════ -->
+<div class="sec-head">
+  <div class="step-circle">2</div>
+  <div class="sec-title">Choose Your Week Plan</div>
+</div>
+<div class="sec-body sec-body-alt">
+  <div class="plan-grid">
+
+    <div class="plan-card" onclick="pickPlan(this,'Starter',7,7.50,8.50)">
+      <div class="plan-num">7</div>
+      <div class="plan-meals-lbl">Meals / Week</div>
+      <div class="plan-divider"></div>
+      <div class="plan-name-lbl">Starter</div>
+      <div class="plan-price-lbl">$7.50 – $8.50 / meal</div>
+    </div>
+
+    <div class="plan-card" onclick="pickPlan(this,'Core',10,7.00,8.00)">
+      <div class="plan-rib rib-red">Most Popular</div>
+      <div class="plan-num">10</div>
+      <div class="plan-meals-lbl">Meals / Week</div>
+      <div class="plan-divider"></div>
+      <div class="plan-name-lbl">Core</div>
+      <div class="plan-price-lbl">$7.00 – $8.00 / meal</div>
+    </div>
+
+    <div class="plan-card" onclick="pickPlan(this,'Pro',14,6.75,7.75)">
+      <div class="plan-rib rib-navy">Best Value</div>
+      <div class="plan-num">14</div>
+      <div class="plan-meals-lbl">Meals / Week</div>
+      <div class="plan-divider"></div>
+      <div class="plan-name-lbl">Pro</div>
+      <div class="plan-price-lbl">$6.75 – $7.75 / meal</div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ══ STEP 3 — BREAKFAST ════════════════════════════ -->
+<div class="sec-head">
+  <div class="step-circle">3</div>
+  <div class="sec-title">Add Breakfast</div>
+  <div class="sec-opt">Optional</div>
+</div>
+<div class="sec-body">
+  <div class="bfast-row">
+
+    <div class="bfast-btn" onclick="pickBfast(this,'none',0)">
+      <svg class="bb-none-icon" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10"/>
+        <line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/>
+      </svg>
+      <span class="bb-label">None</span>
+      <span class="bb-price">Skip</span>
+    </div>
+
+    <div class="bfast-btn" onclick="pickBfast(this,'1 Breakfast',5.75)">
+      <span class="bb-num">1</span>
+      <span class="bb-label">Breakfast</span>
+      <span class="bb-price">$5.75</span>
+    </div>
+
+    <div class="bfast-btn" onclick="pickBfast(this,'3 Breakfasts',16.50)">
+      <span class="bb-num">3</span>
+      <span class="bb-label">Breakfasts</span>
+      <span class="bb-price">$16.50</span>
+    </div>
+
+    <div class="bfast-btn" onclick="pickBfast(this,'5 Breakfasts',25.00)">
+      <span class="bb-num">5</span>
+      <span class="bb-label">Breakfasts</span>
+      <span class="bb-price">$5 each</span>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ══ UPGRADES ══════════════════════════════════════ -->
+<div class="sec-head">
+  <div class="step-circle-icon">
+    <!-- zap / bolt icon -->
+    <svg viewBox="0 0 24 24">
+      <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+    </svg>
+  </div>
+  <div class="sec-title">Upgrades</div>
+  <div class="sec-opt">Optional</div>
+</div>
+<div class="sec-body sec-body-alt">
+  <div class="upg-row">
+
+    <div class="upg-btn" onclick="togUpg(this,'beef','Beef Upgrade',0.50)">
+      <div class="ub-icon">
+        <!-- flame icon for flame-grilled beef -->
+        <svg viewBox="0 0 24 24">
+          <path d="M8.5 14.5A2.5 2.5 0 0011 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 11-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 002.5 3z"/>
+        </svg>
+      </div>
+      <span class="ub-name">Beef Protein</span>
+      <span class="ub-add">+$0.50 / meal</span>
+    </div>
+
+    <div class="upg-btn" onclick="togUpg(this,'premium','Premium Upgrade',2.00)">
+      <div class="ub-icon">
+        <!-- star icon -->
+        <svg viewBox="0 0 24 24">
+          <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+        </svg>
+      </div>
+      <span class="ub-name">Premium</span>
+      <span class="ub-add">+$2.00 / meal</span>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ══ ORDER FORM ════════════════════════════════════ -->
+<div class="form-wrap" id="order-section">
+  <div class="form-banner">
+    <span class="form-banner-icon">
+      <svg viewBox="0 0 24 24">
+        <path d="M16 4h2a2 2 0 012 2v14a2 2 0 01-2 2H6a2 2 0 01-2-2V6a2 2 0 012-2h2"/>
+        <rect x="8" y="2" width="8" height="4" rx="1" ry="1"/>
+      </svg>
+    </span>
+    <span class="form-banner-title">Lock In Your Order</span>
+  </div>
+
+  <div class="form-inner" id="form-inner">
+    <!-- Live recap -->
+    <div class="order-recap">
+      <div class="recap-head">Your Order Summary</div>
+      <div class="recap-items">
+        <div class="ritem">Style<b id="r-style">—</b></div>
+        <div class="ritem">Plan<b id="r-plan">—</b></div>
+        <div class="ritem">Breakfast<b id="r-bfast">—</b></div>
+        <div class="ritem">Upgrades<b id="r-upg">None</b></div>
+      </div>
+      <div class="recap-est" id="r-est" style="display:none;">
+        Estimated Total: <span id="r-total"></span>
+      </div>
+    </div>
+
+    <form id="orderForm" onsubmit="placeOrder(event)" novalidate>
+      <input type="hidden" id="h-style"   name="style" />
+      <input type="hidden" id="h-plan"    name="plan" />
+      <input type="hidden" id="h-bfast"   name="breakfast" />
+      <input type="hidden" id="h-upg"     name="upgrades" />
+
+      <div class="frow frow-2">
+        <div class="fg">
+          <label for="f-name">Full Name *</label>
+          <input type="text" id="f-name" placeholder="Your name" required />
+        </div>
+        <div class="fg">
+          <label for="f-phone">Phone Number *</label>
+          <input type="tel" id="f-phone" placeholder="(956) 000-0000" required />
+        </div>
+      </div>
+
+      <div class="frow">
+        <div class="fg">
+          <label for="f-loc">Location *</label>
+          <select id="f-loc" required>
+            <option value="" disabled selected>— Select your city —</option>
+            <option value="Brownsville">Brownsville</option>
+            <option value="Harlingen">Harlingen</option>
+          </select>
+        </div>
+      </div>
+
+      <button type="submit" class="btn-go">
+        Place My Order
+        <svg viewBox="0 0 24 24">
+          <line x1="5" y1="12" x2="19" y2="12"/>
+          <polyline points="12 5 19 12 12 19"/>
+        </svg>
+      </button>
+    </form>
+  </div>
+
+  <!-- Confirmation -->
+  <div class="confirm-wrap" id="confirm-wrap">
+    <div class="confirm-card">
+      <div class="cf-icon-wrap">
+        <svg viewBox="0 0 24 24">
+          <polyline points="20 6 9 17 4 12"/>
+        </svg>
+      </div>
+      <div class="cf-title">Order Received!</div>
+      <div class="cf-msg">
+        We'll text you to confirm your order.<br>
+        <strong>Remember to order before Thursday 3PM!</strong>
+      </div>
+      <a id="sms-link" href="#" class="cf-btn">
+        <svg viewBox="0 0 24 24">
+          <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 12a19.79 19.79 0 01-3.07-8.63A2 2 0 012 1.18h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/>
+        </svg>
+        Tap to Send Order via Text
+      </a>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══ FOOTER ════════════════════════════════════════ -->
+<footer>
+  <div>&copy; 2025 <b>Good Eats</b> — Healthy Meal Preps</div>
+  <div style="margin-top:4px;">Est. 2017 · Brownsville &amp; Harlingen, TX</div>
+</footer>
+
+
+<!-- ══ STICKY ORDER BAR ══════════════════════════════ -->
+<div id="sticky-bar">
+  <div class="bar-deadline">Order Before Thursday 3PM — Lock In Discounted Pricing</div>
+  <div class="bar-body">
+    <div class="bar-pills">
+      <span class="bar-pill" id="bp-style">Meal Style</span>
+      <span class="bar-pill" id="bp-plan">Plan</span>
+      <span class="bar-pill" id="bp-bfast">Breakfast</span>
+      <span class="bar-pill" id="bp-upg" style="display:none;"></span>
+    </div>
+    <div class="bar-total" id="bp-total" style="display:none;"></div>
+    <button class="bar-btn" onclick="document.getElementById('order-section').scrollIntoView({behavior:'smooth'})">
+      Order Now →
+    </button>
+  </div>
+</div>
+
+
+<!-- ══ JAVASCRIPT ════════════════════════════════════ -->
+<script>
+  const BIZ = '9563120907';
+
+  const S = {
+    style:   '',
+    plan:    '',
+    planMeals: 0,
+    planLow:   0,
+    planHigh:  0,
+    bfast:     '',
+    bfastCost: 0,
+    upgrades: { beef: false, premium: false },
+  };
+
+  function fmt(n) { return '$' + n.toFixed(2); }
+
+  function calcEst() {
+    if (!S.plan) return null;
+    let add = 0;
+    if (S.upgrades.beef)    add += 0.50;
+    if (S.upgrades.premium) add += 2.00;
+    const lo = (S.planLow  + add) * S.planMeals + S.bfastCost;
+    const hi = (S.planHigh + add) * S.planMeals + S.bfastCost;
+    return { lo, hi };
+  }
+
+  function buildOrderText(name, phone, loc) {
+    const upgList = [
+      S.upgrades.beef    && 'Beef +$0.50/meal',
+      S.upgrades.premium && 'Premium +$2.00/meal',
+    ].filter(Boolean).join(', ') || 'None';
+
+    const est = calcEst();
+    const estStr = est ? `${fmt(est.lo)} – ${fmt(est.hi)}` : 'N/A';
+
+    return [
+      '=== NEW GOOD EATS ORDER ===',
+      `Name:       ${name}`,
+      `Phone:      ${phone}`,
+      `Location:   ${loc}`,
+      `Meal Style: ${S.style  || 'Not selected'}`,
+      `Plan:       ${S.plan   || 'Not selected'} (${S.planMeals} meals)`,
+      `Breakfast:  ${S.bfast  || 'None'}`,
+      `Upgrades:   ${upgList}`,
+      `Est. Total: ${estStr}`,
+      '',
+      'Order before Thursday 3PM for discounted pricing!',
+    ].join('\n');
+  }
+
+  function refresh() {
+    setText('r-style', S.style  || '—');
+    setText('r-plan',  S.plan   ? `${S.plan} (${S.planMeals} meals)` : '—');
+    setText('r-bfast', S.bfast  || '—');
+
+    const upgTxt = [
+      S.upgrades.beef    && 'Beef +$0.50',
+      S.upgrades.premium && 'Premium +$2',
+    ].filter(Boolean).join(', ') || 'None';
+    setText('r-upg', upgTxt);
+
+    const est = calcEst();
+    if (est) {
+      show('r-est');
+      setText('r-total', `${fmt(est.lo)} – ${fmt(est.hi)}`);
+    }
+
+    barPill('bp-style', S.style,  S.style  || 'Meal Style');
+    barPill('bp-plan',  S.plan,   S.plan   ? `${S.plan} · ${S.planMeals} meals` : 'Plan');
+    barPill('bp-bfast', S.bfast && S.bfast !== 'none', S.bfast && S.bfast !== 'none' ? S.bfast : 'Breakfast');
+
+    const ugEl = document.getElementById('bp-upg');
+    const upgActive = S.upgrades.beef || S.upgrades.premium;
+    ugEl.style.display = upgActive ? '' : 'none';
+    ugEl.textContent = [
+      S.upgrades.beef    && 'Beef',
+      S.upgrades.premium && 'Premium',
+    ].filter(Boolean).join(' + ');
+    ugEl.className = 'bar-pill lit';
+
+    const totEl = document.getElementById('bp-total');
+    if (est) {
+      totEl.style.display = '';
+      totEl.textContent = `Est. ${fmt(est.lo)}+`;
+    }
+
+    setVal('h-style', S.style);
+    setVal('h-plan',  S.plan ? `${S.plan} (${S.planMeals} meals)` : '');
+    setVal('h-bfast', S.bfast);
+    setVal('h-upg',   upgTxt);
+  }
+
+  function setText(id, t) { document.getElementById(id).textContent = t; }
+  function setVal(id, v)  { document.getElementById(id).value = v; }
+  function show(id)       { document.getElementById(id).style.display = ''; }
+
+  function barPill(id, active, txt) {
+    const el = document.getElementById(id);
+    el.textContent = txt;
+    el.className = 'bar-pill' + (active ? ' lit' : '');
+  }
+
+  function pickStyle(el, val) {
+    document.querySelectorAll('.style-card').forEach(c => c.classList.remove('sel'));
+    el.classList.add('sel');
+    S.style = val;
+    refresh();
+  }
+
+  function pickPlan(el, name, meals, lo, hi) {
+    document.querySelectorAll('.plan-card').forEach(c => c.classList.remove('sel'));
+    el.classList.add('sel');
+    S.plan = name; S.planMeals = meals; S.planLow = lo; S.planHigh = hi;
+    refresh();
+  }
+
+  function pickBfast(el, key, cost) {
+    document.querySelectorAll('.bfast-btn').forEach(b => b.classList.remove('sel'));
+    el.classList.add('sel');
+    S.bfast = key === 'none' ? '' : key;
+    S.bfastCost = cost;
+    refresh();
+  }
+
+  function togUpg(el, key) {
+    el.classList.toggle('sel');
+    S.upgrades[key] = el.classList.contains('sel');
+    refresh();
+  }
+
+  function placeOrder(e) {
+    e.preventDefault();
+
+    const name  = document.getElementById('f-name').value.trim();
+    const phone = document.getElementById('f-phone').value.trim();
+    const loc   = document.getElementById('f-loc').value;
+
+    if (!name || !phone || !loc) {
+      alert('Please fill in your name, phone number, and location.');
+      return;
+    }
+    if (!S.style) {
+      alert('Please select a Meal Style in Step 1.');
+      document.querySelector('.style-grid').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+    if (!S.plan) {
+      alert('Please choose a Week Plan in Step 2.');
+      document.querySelector('.plan-grid').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+
+    const text    = buildOrderText(name, phone, loc);
+    const encoded = encodeURIComponent(text);
+
+    document.getElementById('sms-link').href = `sms:${BIZ}?body=${encoded}`;
+
+    document.getElementById('form-inner').style.display = 'none';
+    const cw = document.getElementById('confirm-wrap');
+    cw.classList.add('show');
+    setTimeout(() => cw.scrollIntoView({ behavior: 'smooth', block: 'center' }), 80);
+  }
+</script>
+</body>
+</html>
