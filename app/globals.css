@@ -1,0 +1,102 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@theme {
+  /* Brand palette — sampled from flyer pixels. See BRAND.md. */
+  --color-navy: #00122a;
+  --color-navy-deep: #000a1e;
+  --color-navy-mid: #001a40;
+
+  --color-orange: #fc6606;
+  --color-orange-lite: #f07e12;
+  --color-gold: #fcc024;
+
+  --color-style-balanced: #064ed8;
+  --color-style-fat-loss: #4e9018;
+  --color-style-power: #fc6606;
+
+  --color-plan-starter: #1860e4;
+  --color-plan-core: #fc3000;
+  --color-plan-pro: #0c78fc;
+
+  --color-warm-white: #fffdf9;
+  --color-bg: #fcfcfc;
+  --color-border-soft: #e2dbd0;
+
+  --color-ink: #00122a;
+  --color-muted-ink: #6b7280;
+
+  /* Fonts — wired from next/font/google in app/layout.tsx */
+  --font-sans: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-display), "Bebas Neue", "Archivo Black", sans-serif;
+  --font-accent: var(--font-accent), cursive;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@theme inline {
+  /* shadcn semantic tokens mapped onto brand palette */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+}
+
+:root {
+  --background: #fcfcfc;
+  --foreground: #00122a;
+  --card: #fffdf9;
+  --card-foreground: #00122a;
+  --popover: #fffdf9;
+  --popover-foreground: #00122a;
+  --primary: #fc6606;
+  --primary-foreground: #fffdf9;
+  --secondary: #00122a;
+  --secondary-foreground: #fffdf9;
+  --muted: #e2dbd0;
+  --muted-foreground: #6b7280;
+  --accent: #f07e12;
+  --accent-foreground: #00122a;
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: #e2dbd0;
+  --input: #e2dbd0;
+  --ring: #fc6606;
+  --radius: 0.625rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "ss01", "cv11";
+  }
+  html {
+    @apply font-sans;
+  }
+  ::selection {
+    background-color: var(--color-orange);
+    color: var(--color-warm-white);
+  }
+}

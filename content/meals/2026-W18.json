@@ -1,0 +1,128 @@
+{
+  "weekIso": "2026-W18",
+  "weekLabel": "Week of April 27, 2026",
+  "_note": "Generated from owner-supplied photo overlays. Photos themselves have name + macros + low-carb-swap text baked in (made in Typorama). For v1 we use them as-is; eventually we want clean food-only shots so the website renders its own typography. Each meal has the same protein across styles — only the side changes (Balanced = standard rice/grain, Fat Loss = cauli rice / no grain, Power = larger rice + extra grain). Macros below are from the Fat Loss / low-carb variant shown in the photo.",
+  "meals": [
+    {
+      "slug": "creamy-cilantro-chicken",
+      "name": "Creamy Cilantro Chicken",
+      "image": "/meals/creamy-cilantro-chicken.jpg",
+      "imageHasOverlay": true,
+      "macros": { "kcal": 421, "proteinG": 39, "carbG": 37, "fatG": 12 },
+      "lowCarbSwap": "Cauliflower garden rice",
+      "tags": ["gluten-free", "low-carb-available"],
+      "addons": [],
+      "availableInStyles": ["balanced", "fat_loss", "power"]
+    },
+    {
+      "slug": "southwest-chicken-salad",
+      "name": "Southwest Chicken Salad",
+      "image": "/meals/southwest-chicken-salad.jpg",
+      "imageHasOverlay": true,
+      "macros": { "kcal": 401, "proteinG": 39, "carbG": 29, "fatG": 8 },
+      "lowCarbSwap": "No beans",
+      "tags": ["gluten-free", "low-carb-available", "salad"],
+      "addons": [],
+      "availableInStyles": ["balanced", "fat_loss"]
+    },
+    {
+      "slug": "korean-bbq-beef",
+      "name": "Korean BBQ Beef",
+      "image": "/meals/korean-bbq-beef.jpg",
+      "imageHasOverlay": true,
+      "macros": { "kcal": 415, "proteinG": 39, "carbG": 32, "fatG": 12 },
+      "lowCarbSwap": "Cauli rice",
+      "tags": ["gluten-free", "low-carb-available", "beef"],
+      "addons": ["beef"],
+      "availableInStyles": ["balanced", "fat_loss", "power"]
+    },
+    {
+      "slug": "monterey-jack-bbq-chicken",
+      "name": "Monterey Jack BBQ Chicken",
+      "image": "/meals/monterey-jack-bbq-chicken.jpg",
+      "imageHasOverlay": true,
+      "macros": { "kcal": 489, "proteinG": 39, "carbG": 35, "fatG": 12 },
+      "lowCarbSwap": "No rice",
+      "tags": ["gluten-free", "low-carb-available"],
+      "addons": [],
+      "availableInStyles": ["balanced", "power"]
+    },
+    {
+      "slug": "southwest-beef-pepper",
+      "name": "Southwest Beef Pepper",
+      "image": "/meals/southwest-beef-pepper.jpg",
+      "imageHasOverlay": true,
+      "macros": { "kcal": 424, "proteinG": 37, "carbG": 34, "fatG": 10 },
+      "lowCarbSwap": "No rice",
+      "tags": ["gluten-free", "low-carb-available", "beef"],
+      "addons": ["beef"],
+      "availableInStyles": ["balanced", "fat_loss", "power"]
+    },
+    {
+      "slug": "turkey-lasagna",
+      "name": "Turkey Lasagna",
+      "image": "/meals/turkey-lasagna.jpg",
+      "imageHasOverlay": true,
+      "macros": { "kcal": 439, "proteinG": 39, "carbG": 30, "fatG": 13 },
+      "lowCarbSwap": "No pasta — zucchini",
+      "tags": ["gluten-free", "low-carb-available"],
+      "addons": [],
+      "availableInStyles": ["balanced", "power"]
+    },
+    {
+      "slug": "cilantro-lime-tilapia",
+      "name": "Cilantro Lime Spicy Tilapia",
+      "image": "/meals/cilantro-lime-tilapia.jpg",
+      "imageHasOverlay": true,
+      "macros": { "kcal": 387, "proteinG": 35, "carbG": 28, "fatG": 9 },
+      "lowCarbSwap": "Cauli rice",
+      "tags": ["gluten-free", "low-carb-available", "fish", "spicy"],
+      "addons": [],
+      "availableInStyles": ["balanced", "fat_loss"]
+    },
+    {
+      "slug": "lemon-pepper-chicken-fajita",
+      "name": "Lemon Pepper Chicken Fajita",
+      "image": "/meals/lemon-pepper-chicken-fajita.jpg",
+      "imageHasOverlay": true,
+      "macros": { "kcal": 443, "proteinG": 36, "carbG": 34, "fatG": 14 },
+      "lowCarbSwap": "Roasted cauliflower",
+      "tags": ["gluten-free", "low-carb-available"],
+      "addons": [],
+      "availableInStyles": ["balanced", "power"]
+    },
+    {
+      "slug": "pepperjack-turkey-sliders",
+      "name": "Pepperjack Turkey Sliders",
+      "image": "/meals/pepperjack-turkey-sliders.jpg",
+      "imageHasOverlay": true,
+      "macros": { "kcal": 445, "proteinG": 39, "carbG": 35, "fatG": 10 },
+      "lowCarbSwap": "No potato — roasted cauli",
+      "tags": ["gluten-free", "low-carb-available"],
+      "addons": [],
+      "availableInStyles": ["balanced", "power"]
+    },
+    {
+      "slug": "grape-almond-chicken-salad",
+      "name": "Grape & Almond Chicken Salad",
+      "image": "/meals/grape-almond-chicken-salad.jpg",
+      "imageHasOverlay": true,
+      "macros": { "kcal": 427, "proteinG": 38, "carbG": 39, "fatG": 10 },
+      "lowCarbSwap": "No potato salad",
+      "tags": ["gluten-free", "low-carb-available", "salad"],
+      "addons": [],
+      "availableInStyles": ["balanced", "fat_loss"]
+    },
+    {
+      "slug": "spicy-garlic-swaii",
+      "name": "Spicy Garlic Swaii",
+      "image": "/meals/spicy-garlic-swaii.jpg",
+      "imageHasOverlay": true,
+      "macros": { "kcal": 382, "proteinG": 32, "carbG": 34, "fatG": 9 },
+      "lowCarbSwap": "Cauli rice",
+      "tags": ["gluten-free", "low-carb-available", "fish", "spicy"],
+      "addons": [],
+      "availableInStyles": ["balanced", "fat_loss"]
+    }
+  ]
+}
