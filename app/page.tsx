@@ -19,8 +19,8 @@ const swatches: Array<{ name: string; hex: string; tone: "light" | "dark" }> = [
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-bg text-ink flex flex-col">
-      <section className="flex-1 px-6 sm:px-10 lg:px-16 pt-24 pb-16 grid lg:grid-cols-12 gap-y-12 gap-x-10 items-end">
+    <div className="bg-bg text-ink">
+      <section className="px-6 sm:px-10 lg:px-16 pt-16 pb-16 grid lg:grid-cols-12 gap-y-12 gap-x-10 items-end">
         <div className="lg:col-span-9">
           <p className="font-sans text-xs tracking-[0.32em] uppercase text-muted-ink mb-6">
             est. 2017 · healthy meal preps
@@ -77,11 +77,11 @@ export default function Home() {
         </ul>
       </section>
 
-      <footer className="px-6 sm:px-10 lg:px-16 py-6 border-t border-border-soft">
+      <div className="px-6 sm:px-10 lg:px-16 py-6 border-t border-border-soft">
         <p className="font-sans text-[11px] tracking-[0.28em] uppercase text-muted-ink">
           v0 stub · scaffold verified · next: hero + pillar trio + cutoff strip
         </p>
-      </footer>
-    </main>
+      </div>
+    </div>
   );
 }
