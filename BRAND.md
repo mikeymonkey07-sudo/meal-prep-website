@@ -15,7 +15,9 @@ Bold, vertical, optimized for phone screens. Heavy contrast. Lots of color, but 
 Tagline at top: **"HEALTHY MEALS — NO COOKING. NO STRESS. Eat Right. Feel Amazing!"**
 Three pillars under the tagline: **FRESH** (Never Frozen) · **MADE** (Weekly) · **BUILT** (For Your Goals)
 Cutoff banner at the bottom: **"ORDER BEFORE THURSDAY 3PM TO LOCK IN DISCOUNTED PRICING!"**
-Logo: circular badge, "good eats." in lowercase script-meets-bold, "EST. 2017", "HEALTHY MEAL PREPS" around the rim, with a small fork/spoon mark.
+Logo (circular badge asset, when supplied): "good eats." in lowercase script-meets-bold, "EST. 2017", "HEALTHY MEAL PREPS" around the rim, with a small fork/spoon mark.
+
+**Typeset wordmark on the site** (header, footer, hero brand blocks): rendered in Anton as **"Good Eats."** in Title Case — lowercase reads too soft at large sizes; Title Case keeps the wordmark legible and feels deliberate. The round-badge asset itself stays lowercase as designed.
 
 ---
 

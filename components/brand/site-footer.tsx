@@ -10,14 +10,14 @@ export function SiteFooter() {
         <div className="px-6 sm:px-10 lg:px-16 py-14 sm:py-20 grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <p className="font-display tracking-tight leading-[0.85] text-5xl sm:text-6xl lg:text-7xl">
-              good eats.
+              Good Eats.
             </p>
-            <p className="mt-3 font-accent text-3xl text-gold">
-              feel amazing.
+            <p className="mt-4 font-sans text-[11px] tracking-[0.32em] uppercase text-gold">
+              Healthy meal preps · Est. 2017
             </p>
             <p className="mt-6 max-w-md font-sans text-sm leading-relaxed text-warm-white/75">
-              Fresh, never-frozen meal preps made weekly. Built for your goals.
-              Owner-operated since 2017.
+              Fresh, never-frozen meal preps made weekly. Built around your
+              goals. Owner-operated.
             </p>
           </div>
 

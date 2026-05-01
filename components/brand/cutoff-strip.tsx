@@ -24,13 +24,14 @@ export function CutoffStrip({ variant = "default" }: { variant?: Variant }) {
             "uppercase leading-none",
             isCompact
               ? "text-sm sm:text-base"
-              : "text-base sm:text-xl md:text-2xl",
+              : "text-lg sm:text-2xl md:text-3xl",
           ].join(" ")}
         >
-          Order before Thursday 3pm{" "}
-          <span className="font-sans font-semibold tracking-normal normal-case opacity-90">
-            to lock in discounted pricing
+          Order before Thursday 3pm
+          <span aria-hidden className="mx-3 sm:mx-4 opacity-60">
+            |
           </span>
+          Lock in the discount
         </p>
       </div>
     </div>

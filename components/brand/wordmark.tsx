@@ -20,9 +20,9 @@ export function Wordmark({
       className={`inline-flex items-baseline gap-2 ${className}`}
     >
       <span
-        className={`font-display tracking-tight leading-none lowercase ${sizing}`}
+        className={`font-display tracking-tight leading-none ${sizing}`}
       >
-        good eats.
+        Good Eats.
       </span>
     </Link>
   );
