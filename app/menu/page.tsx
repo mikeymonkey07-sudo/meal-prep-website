@@ -22,8 +22,9 @@ export default function MenuPage() {
             </h1>
           </div>
           <p className="lg:col-span-3 font-sans text-base sm:text-lg leading-relaxed text-navy/75 max-w-md lg:justify-self-end">
-            Same protein in every style. The side adjusts to the goal · grain
-            for Power, cauliflower swap for Fat Loss.
+            Same protein in every style. Fat Loss is less rice with more meat
+            and veggies. Power scales it all up · more rice, more meat, more
+            veggies.
           </p>
         </div>
       </section>

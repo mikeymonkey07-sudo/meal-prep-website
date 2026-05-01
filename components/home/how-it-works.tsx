@@ -6,7 +6,7 @@ const STEPS = [
   {
     n: "01",
     title: "Pick your style",
-    body: "Balanced, Fat Loss, or Power. Same protein every week, the side adjusts to the goal · extra grain for Power, cauliflower swap for Fat Loss.",
+    body: "Balanced, Fat Loss, or Power. Same protein every week. Fat Loss is less rice with more meat and veggies. Power is more of everything · rice, meat, veggies.",
     accentToken: "balanced" as const,
   },
   {

@@ -74,7 +74,7 @@ export function ThisWeekPeek() {
 
         <div className="mt-14 sm:mt-20 flex items-center justify-center gap-3 font-sans text-[11px] tracking-[0.32em] uppercase text-navy/60">
           <span aria-hidden className="block h-px w-10 bg-navy/30" />
-          <span>Same protein, three style swaps · sides change with the goal</span>
+          <span>Same protein every week · sides scale with the goal</span>
           <span aria-hidden className="block h-px w-10 bg-navy/30" />
         </div>
       </Reveal>

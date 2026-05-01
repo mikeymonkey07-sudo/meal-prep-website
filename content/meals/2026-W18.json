@@ -1,7 +1,7 @@
 {
   "weekIso": "2026-W18",
   "weekLabel": "Week of April 27, 2026",
-  "_note": "Generated from owner-supplied photo overlays. Photos themselves have name + macros + low-carb-swap text baked in (made in Typorama). For v1 we use them as-is; eventually we want clean food-only shots so the website renders its own typography. Each meal has the same protein across styles — only the side changes (Balanced = standard rice/grain, Fat Loss = cauli rice / no grain, Power = larger rice + extra grain). Macros below are from the Fat Loss / low-carb variant shown in the photo.",
+  "_note": "Generated from owner-supplied photo overlays. Photos themselves have name + macros + low-carb-swap text baked in (made in Typorama). For v1 we use them as-is; eventually we want clean food-only shots so the website renders its own typography. Each meal has the same protein across styles — only the portions change. Balanced = standard rice + protein + veggies. Fat Loss = less rice (or cauliflower swap), more meat, more veggies. Power = more rice, more meat, more veggies. Macros below are from the Fat Loss variant shown in the photo overlays.",
   "meals": [
     {
       "slug": "creamy-cilantro-chicken",
