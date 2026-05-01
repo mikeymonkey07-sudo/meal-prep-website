@@ -1,10 +1,10 @@
 import { About } from "@/components/home/about";
-import { FlyerLanding } from "@/components/home/flyer-landing";
+import { FlyerLandingImage } from "@/components/home/flyer-landing-image";
 
 export default function Home() {
   return (
     <>
-      <FlyerLanding />
+      <FlyerLandingImage />
       <About />
     </>
   );
