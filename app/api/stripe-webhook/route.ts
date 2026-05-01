@@ -1,13 +1,8 @@
 import { NextResponse } from "next/server";
 import type Stripe from "stripe";
 import { getStripe, isStripeConfigured } from "@/lib/stripe";
-import { sendOwnerSms } from "@/lib/twilio";
-import { sendCustomerEmail } from "@/lib/resend";
-import {
-  customerEmailBody,
-  ownerSmsBody,
-  pickupLabelFromIso,
-} from "@/lib/order-messages";
+import { sendCustomerSms, sendOwnerSms } from "@/lib/twilio";
+import { customerSmsBody, ownerSmsBody } from "@/lib/order-messages";
 import { STYLE_LABEL } from "@/lib/meals";
 import {
   mealStyleSchema,
@@ -67,9 +62,6 @@ export async function POST(req: Request) {
       (session as Stripe.Checkout.Session).customer_details?.email ??
       (session as Stripe.Checkout.Session).customer_email ??
       undefined;
-    if (!customerEmail) {
-      console.warn("[stripe-webhook] missing customer email for", orderId);
-    }
 
     const planParse = planTierSchema.safeParse(md.plan);
     const styleParse = mealStyleSchema.safeParse(md.style);
@@ -85,7 +77,6 @@ export async function POST(req: Request) {
         : "amount" in session
           ? session.amount
           : 0;
-    const pickupLabel = pickupLabelFromIso(md.pickupSlot ?? "");
 
     const input = {
       customer: {
@@ -98,25 +89,17 @@ export async function POST(req: Request) {
       breakfast: breakfastParse.data,
       weekMeals: [],
       breakfastMeals: [],
-      pickup: { slotIso: md.pickupSlot ?? "" },
       payment: "stripe" as const,
       notes: md.notes ?? "",
     };
 
     await Promise.allSettled([
-      sendOwnerSms(
-        ownerSmsBody({ orderId, input, totalCents, pickupLabel }),
-      ),
-      customerEmail
-        ? sendCustomerEmail({
-            to: customerEmail,
-            ...customerEmailBody({
-              orderId,
-              input,
-              totalCents,
-              pickupLabel,
-            }),
-          })
+      sendOwnerSms(ownerSmsBody({ orderId, input, totalCents })),
+      input.customer.phone
+        ? sendCustomerSms(
+            input.customer.phone,
+            customerSmsBody({ orderId, input, totalCents }),
+          )
         : Promise.resolve(),
     ]);
 

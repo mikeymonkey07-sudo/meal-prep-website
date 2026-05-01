@@ -1,5 +1,17 @@
+"use client";
+
 import Link from "next/link";
-import { Clock, Snowflake, CalendarDays, Dumbbell } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { useState, useTransition } from "react";
+import {
+  Clock,
+  Snowflake,
+  CalendarDays,
+  Dumbbell,
+  CheckCircle2,
+  Loader2,
+} from "lucide-react";
+import { motion, AnimatePresence } from "motion/react";
 import { MealPlate } from "@/components/meal/meal-plate";
 import { currentWeek, STYLE_LABEL } from "@/lib/meals";
 import { BREAKFAST_TIERS, formatUsd } from "@/lib/pricing";
@@ -36,9 +48,10 @@ const PLANS = [
     id: "starter",
     label: "Starter",
     meals: 7,
+    mealsMax: 9,
     promo: 750,
     standard: 850,
-    pitch: "Best for trying us out",
+    pitch: "Best for trying us out · stack up to 9",
     badge: null,
     accent: "bg-style-balanced",
   },
@@ -46,9 +59,10 @@ const PLANS = [
     id: "core",
     label: "Core",
     meals: 10,
+    mealsMax: 13,
     promo: 700,
     standard: 800,
-    pitch: "Best for consistency",
+    pitch: "Best for consistency · stack up to 13",
     badge: { label: "Most Popular", classes: "bg-orange text-warm-white" },
     accent: "bg-orange",
   },
@@ -56,9 +70,10 @@ const PLANS = [
     id: "pro",
     label: "Pro",
     meals: 14,
+    mealsMax: 17,
     promo: 675,
     standard: 775,
-    pitch: "Best cost per meal",
+    pitch: "Best cost per meal · stack up to 17",
     badge: { label: "Best Value", classes: "bg-gold text-navy" },
     accent: "bg-plan-pro",
   },
@@ -71,6 +86,26 @@ const BREAKFAST = [
 ];
 
 export function FlyerLanding() {
+  const router = useRouter();
+  const [pending, startTransition] = useTransition();
+  const [selectedStyle, setSelectedStyle] = useState<MealStyle | null>(null);
+
+  function pickStyle(id: MealStyle) {
+    setSelectedStyle(id);
+    if (typeof window !== "undefined") {
+      const planSection = document.getElementById("flyer-plan-heading");
+      if (planSection) {
+        planSection.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+  }
+
+  function pickPlan(planId: string) {
+    if (!selectedStyle) return;
+    const url = `/order?style=${selectedStyle}&plan=${planId}`;
+    startTransition(() => router.push(url));
+  }
+
   return (
     <article className="bg-bg text-navy">
       {/* Top tagline + logo */}
@@ -100,14 +135,29 @@ export function FlyerLanding() {
           </div>
         </div>
 
-        {/* Pillar trio inline (Fresh / Made / Built) */}
+        {/* Pillar trio inline */}
         <ul
           role="list"
           className="px-6 sm:px-10 lg:px-16 pb-8 sm:pb-10 grid grid-cols-3 gap-3 sm:gap-6 border-t border-warm-white/15 pt-6 sm:pt-7"
         >
-          <Pillar icon={<Snowflake className="h-5 w-5" strokeWidth={2.5} />} label="Fresh" sub="Never Frozen" accent="text-style-balanced" />
-          <Pillar icon={<CalendarDays className="h-5 w-5" strokeWidth={2.5} />} label="Made" sub="Weekly" accent="text-orange" />
-          <Pillar icon={<Dumbbell className="h-5 w-5" strokeWidth={2.5} />} label="Built" sub="For Your Goals" accent="text-gold" />
+          <Pillar
+            icon={<Snowflake className="h-5 w-5" strokeWidth={2.5} />}
+            label="Fresh"
+            sub="Never Frozen"
+            accent="text-style-balanced"
+          />
+          <Pillar
+            icon={<CalendarDays className="h-5 w-5" strokeWidth={2.5} />}
+            label="Made"
+            sub="Weekly"
+            accent="text-orange"
+          />
+          <Pillar
+            icon={<Dumbbell className="h-5 w-5" strokeWidth={2.5} />}
+            label="Built"
+            sub="For Your Goals"
+            accent="text-gold"
+          />
         </ul>
       </header>
 
@@ -121,29 +171,68 @@ export function FlyerLanding() {
           title="Pick your meal style"
           id="flyer-style-heading"
         />
-        <ul role="list" className="mt-10 sm:mt-14 grid sm:grid-cols-3 gap-y-12 gap-x-6">
+        <p className="mt-4 font-sans text-sm sm:text-base text-navy/65 max-w-2xl">
+          Tap a style to lock it in. Plans below will use your pick.
+        </p>
+
+        <ul
+          role="list"
+          className="mt-10 sm:mt-14 grid sm:grid-cols-3 gap-y-12 gap-x-6"
+        >
           {STYLES.map(({ id, pitch, hint, hero }) => {
             const meal = currentWeek.meals.find((m) => m.slug === hero);
+            const active = selectedStyle === id;
+            const dimmed = selectedStyle !== null && !active;
             return (
               <li key={id}>
-                <Link
-                  href={{ pathname: "/order", query: { style: id } }}
-                  className="group flex flex-col items-center text-center transition-transform hover:-translate-y-1"
+                <button
+                  type="button"
+                  onClick={() => pickStyle(id)}
+                  aria-pressed={active}
+                  className={[
+                    "w-full block group relative text-center transition-all rounded-sm",
+                    "px-4 pt-5 pb-7",
+                    active
+                      ? "bg-warm-white border-2 border-navy shadow-[6px_6px_0_0_var(--color-navy)] -translate-y-1"
+                      : "bg-bg border-2 border-transparent hover:-translate-y-1",
+                    dimmed ? "opacity-50" : "opacity-100",
+                  ].join(" ")}
                 >
-                  {meal ? <MealPlate meal={meal} style={id} size="lg" /> : null}
-                  <p className="mt-7 font-display tracking-tight uppercase text-navy text-3xl sm:text-4xl leading-none group-hover:text-orange transition-colors">
+                  {active ? (
+                    <span
+                      aria-hidden
+                      className="absolute top-3 right-3 inline-flex items-center gap-1 bg-orange text-warm-white font-display tracking-tight uppercase text-[10px] px-2 py-1 leading-none shadow-[2px_2px_0_0_var(--color-navy)]"
+                    >
+                      <CheckCircle2 className="h-3 w-3" strokeWidth={2.5} />
+                      Picked
+                    </span>
+                  ) : null}
+
+                  <div className="flex justify-center">
+                    {meal ? (
+                      <MealPlate meal={meal} style={id} size="lg" />
+                    ) : null}
+                  </div>
+                  <p className="mt-7 font-display tracking-tight uppercase text-navy text-3xl sm:text-4xl leading-none">
                     {STYLE_LABEL[id]}
                   </p>
                   <p className="mt-3 font-sans text-sm sm:text-base font-semibold tracking-wide uppercase text-orange">
                     {pitch}
                   </p>
-                  <p className="mt-3 font-sans text-base text-navy/75 leading-relaxed max-w-[18rem]">
+                  <p className="mt-3 font-sans text-base text-navy/75 leading-relaxed max-w-[18rem] mx-auto">
                     {hint}
                   </p>
-                  <span className="mt-5 font-sans text-[11px] tracking-[0.3em] uppercase text-navy/55 border-b-2 border-navy/40 group-hover:text-orange group-hover:border-orange pb-1">
-                    Tap to pick
+                  <span
+                    className={[
+                      "mt-5 inline-block font-sans text-[11px] tracking-[0.3em] uppercase pb-1 border-b-2",
+                      active
+                        ? "text-orange border-orange"
+                        : "text-navy/55 border-navy/40 group-hover:text-orange group-hover:border-orange",
+                    ].join(" ")}
+                  >
+                    {active ? "Locked in" : "Tap to pick"}
                   </span>
-                </Link>
+                </button>
               </li>
             );
           })}
@@ -153,7 +242,7 @@ export function FlyerLanding() {
       {/* ② Choose your week plan */}
       <section
         aria-labelledby="flyer-plan-heading"
-        className="bg-warm-white px-6 sm:px-10 lg:px-16 pt-14 sm:pt-20 pb-14 sm:pb-20 border-y border-border-soft"
+        className="bg-warm-white px-6 sm:px-10 lg:px-16 pt-14 sm:pt-20 pb-14 sm:pb-20 border-y border-border-soft scroll-mt-24"
       >
         <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 mb-10 sm:mb-14">
           <SectionHeading
@@ -166,64 +255,114 @@ export function FlyerLanding() {
           </span>
         </div>
 
-        <ul
-          role="list"
-          className="grid sm:grid-cols-3 gap-5 sm:gap-6"
-        >
-          {PLANS.map((plan) => (
-            <li key={plan.id} className="relative">
-              <Link
-                href={{ pathname: "/order", query: { plan: plan.id } }}
-                className="group block"
-              >
-                <article className="relative bg-warm-white border-2 border-navy h-full flex flex-col shadow-[8px_8px_0_0_var(--color-navy)] group-hover:-translate-x-[2px] group-hover:-translate-y-[2px] group-hover:shadow-[10px_10px_0_0_var(--color-navy)] transition-all">
-                  <div className={`h-3 ${plan.accent}`} aria-hidden />
-                  {plan.badge ? (
-                    <span
-                      aria-hidden
-                      className={[
-                        "absolute top-7 -right-3 sm:-right-4 z-10",
-                        "rotate-[6deg] origin-top-right px-4 sm:px-5 py-2",
-                        "font-display tracking-tight uppercase text-sm sm:text-base leading-none",
-                        "shadow-[3px_3px_0_0_var(--color-navy)]",
-                        plan.badge.classes,
-                      ].join(" ")}
-                    >
-                      {plan.badge.label}
-                    </span>
-                  ) : null}
-                  <div className="px-7 pt-9 pb-8 flex-1 flex flex-col">
-                    <p className="font-display tracking-tight uppercase text-orange text-3xl sm:text-4xl leading-none">
-                      {plan.label}
-                    </p>
-                    <p
-                      aria-label={`${plan.meals} meals`}
-                      className="font-display tracking-tighter text-navy text-[7rem] sm:text-[9rem] mt-2 leading-[0.85]"
-                    >
-                      {plan.meals}
-                    </p>
-                    <p className="font-sans text-[11px] tracking-[0.34em] uppercase text-navy/65 mt-2">
-                      Meals per week
-                    </p>
-                    <div className="mt-6 border-t-2 border-navy pt-5">
-                      <p className="font-display tracking-tight text-2xl sm:text-3xl text-navy leading-none">
-                        {formatUsd(plan.promo)}–{formatUsd(plan.standard)}
-                        <span className="font-sans font-normal text-base text-navy/60 tracking-normal ml-1">
-                          / meal
-                        </span>
+        <AnimatePresence>
+          {selectedStyle ? (
+            <motion.p
+              key="plan-style-confirmed"
+              initial={{ opacity: 0, y: -8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0 }}
+              className="mb-6 inline-flex items-center gap-2 font-sans text-[11px] tracking-[0.3em] uppercase text-style-fat-loss"
+            >
+              <CheckCircle2 className="h-4 w-4" strokeWidth={2.5} />
+              {STYLE_LABEL[selectedStyle]} locked in · pick a plan to keep
+              going
+            </motion.p>
+          ) : (
+            <motion.p
+              key="plan-style-pending"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              className="mb-6 font-sans text-[11px] tracking-[0.3em] uppercase text-orange"
+            >
+              Pick a meal style first to unlock plans →
+            </motion.p>
+          )}
+        </AnimatePresence>
+
+        <ul role="list" className="grid sm:grid-cols-3 gap-5 sm:gap-6">
+          {PLANS.map((plan) => {
+            const disabled = !selectedStyle || pending;
+            return (
+              <li key={plan.id} className="relative">
+                <button
+                  type="button"
+                  onClick={() => pickPlan(plan.id)}
+                  disabled={disabled}
+                  className={[
+                    "group block w-full text-left",
+                    pending && selectedStyle ? "cursor-progress" : "",
+                    disabled && !pending ? "cursor-not-allowed" : "",
+                  ].join(" ")}
+                >
+                  <article
+                    className={[
+                      "relative bg-warm-white border-2 border-navy h-full flex flex-col shadow-[8px_8px_0_0_var(--color-navy)] transition-all",
+                      disabled
+                        ? "opacity-60"
+                        : "group-hover:-translate-x-[2px] group-hover:-translate-y-[2px] group-hover:shadow-[10px_10px_0_0_var(--color-navy)]",
+                    ].join(" ")}
+                  >
+                    <div className={`h-3 ${plan.accent}`} aria-hidden />
+                    {plan.badge ? (
+                      <span
+                        aria-hidden
+                        className={[
+                          "absolute top-7 -right-3 sm:-right-4 z-10",
+                          "rotate-[6deg] origin-top-right px-4 sm:px-5 py-2",
+                          "font-display tracking-tight uppercase text-sm sm:text-base leading-none",
+                          "shadow-[3px_3px_0_0_var(--color-navy)]",
+                          plan.badge.classes,
+                        ].join(" ")}
+                      >
+                        {plan.badge.label}
+                      </span>
+                    ) : null}
+                    <div className="px-7 pt-9 pb-8 flex-1 flex flex-col">
+                      <p className="font-display tracking-tight uppercase text-orange text-3xl sm:text-4xl leading-none">
+                        {plan.label}
                       </p>
-                      <p className="mt-3 font-sans text-sm text-navy/70">
-                        {plan.pitch}
+                      <p
+                        aria-label={`${plan.meals} to ${plan.mealsMax} meals`}
+                        className="font-display tracking-tighter text-navy text-[7rem] sm:text-[9rem] mt-2 leading-[0.85]"
+                      >
+                        {plan.meals}
                       </p>
+                      <p className="font-sans text-[11px] tracking-[0.34em] uppercase text-navy/65 mt-2">
+                        {plan.meals}–{plan.mealsMax} meals per week
+                      </p>
+                      <div className="mt-6 border-t-2 border-navy pt-5">
+                        <p className="font-display tracking-tight text-2xl sm:text-3xl text-navy leading-none">
+                          {formatUsd(plan.promo)}–{formatUsd(plan.standard)}
+                          <span className="font-sans font-normal text-base text-navy/60 tracking-normal ml-1">
+                            / meal
+                          </span>
+                        </p>
+                        <p className="mt-3 font-sans text-sm text-navy/70">
+                          {plan.pitch}
+                        </p>
+                      </div>
+                      <span className="mt-7 font-sans text-[11px] tracking-[0.3em] uppercase text-orange inline-flex items-center gap-2">
+                        {pending ? (
+                          <>
+                            <Loader2
+                              className="h-4 w-4 animate-spin"
+                              strokeWidth={2.5}
+                            />
+                            Loading
+                          </>
+                        ) : selectedStyle ? (
+                          <>Pick → continue to order</>
+                        ) : (
+                          <>Pick a style first</>
+                        )}
+                      </span>
                     </div>
-                    <span className="mt-7 font-sans text-[11px] tracking-[0.3em] uppercase text-orange group-hover:text-navy transition-colors">
-                      Tap to pick →
-                    </span>
-                  </div>
-                </article>
-              </Link>
-            </li>
-          ))}
+                  </article>
+                </button>
+              </li>
+            );
+          })}
         </ul>
       </section>
 
@@ -247,7 +386,10 @@ export function FlyerLanding() {
             return (
               <li key={count}>
                 <Link
-                  href={{ pathname: "/order", query: { breakfast: String(count) } }}
+                  href={{
+                    pathname: "/order",
+                    query: { breakfast: String(count) },
+                  }}
                   className="group block"
                 >
                   <article
@@ -295,13 +437,10 @@ export function FlyerLanding() {
         </ul>
       </section>
 
-      {/* Individual meals + Beef + Premium */}
+      {/* Individual + Beef + Premium */}
       <section className="bg-warm-white px-6 sm:px-10 lg:px-16 pt-14 sm:pt-20 pb-14 sm:pb-20 border-t border-border-soft">
         <div className="grid lg:grid-cols-12 gap-y-8 lg:gap-x-12 items-center">
-          <Link
-            href="/order"
-            className="lg:col-span-6 group block"
-          >
+          <Link href="/order" className="lg:col-span-6 group block">
             <article className="relative bg-warm-white border-2 border-navy p-6 sm:p-8 shadow-[6px_6px_0_0_var(--color-navy)] group-hover:-translate-y-1 transition-transform">
               <p className="font-sans text-[10px] tracking-[0.32em] uppercase text-navy/55">
                 Individual meals
@@ -310,8 +449,8 @@ export function FlyerLanding() {
                 $8.25–$9.25
               </p>
               <p className="mt-3 font-sans text-sm sm:text-base text-navy/70 leading-relaxed">
-                Add an extra meal to any plan. Same fresh kitchen, same weekly
-                menu.
+                Stack on extras up to your plan&apos;s max. Same fresh kitchen,
+                same per-meal price.
               </p>
               <span className="mt-5 inline-block font-sans text-[11px] tracking-[0.3em] uppercase text-navy/55 group-hover:text-orange transition-colors">
                 Add to order →
@@ -350,7 +489,7 @@ export function FlyerLanding() {
         </div>
       </section>
 
-      {/* Cutoff strip — clickable */}
+      {/* Cutoff strip */}
       <Link
         href="/order"
         aria-label="Order before Thursday 3pm to lock in the discount"
@@ -449,4 +588,3 @@ function LogoBadge() {
     </div>
   );
 }
-

@@ -57,9 +57,10 @@ export function About() {
                 No commissary, no franchise, no shortcuts.
               </p>
               <p>
-                Every Friday we cook from a fresh menu. Same protein across all
-                three styles, sides swap to fit the goal. You order online,
-                pick up Saturday, eat right for the week.
+                Every Saturday we cook from a fresh menu. Same protein across
+                all three styles, sides scale to fit the goal. You order
+                online, pick up Sunday between 7am and 5pm, eat right for the
+                week.
               </p>
             </div>
 

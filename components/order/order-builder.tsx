@@ -10,6 +10,7 @@ import {
   BREAKFAST_TIERS,
   PLANS,
   formatUsd,
+  perMealCentsFor,
   type BreakfastTier,
   type PlanTier,
   type MealStyle,
@@ -24,7 +25,7 @@ import {
   type OrderInput,
 } from "@/lib/order-schema";
 import { computeOrderTotals } from "@/lib/order-totals";
-import type { PickupSlotOption } from "@/lib/pickup-slots";
+import { PICKUP_LABEL } from "@/lib/pickup";
 import { WeekMealPicker } from "./week-meal-picker";
 
 const STYLE_OPTIONS: Array<{ id: MealStyle; pitch: string }> = [
@@ -47,12 +48,10 @@ const BREAKFAST_OPTIONS: Array<{
 export function OrderBuilder({
   initialPlan,
   initialStyle,
-  pickupSlots,
   meals,
 }: {
   initialPlan?: PlanTier;
   initialStyle?: MealStyle;
-  pickupSlots: PickupSlotOption[];
   meals: Meal[];
 }) {
   const router = useRouter();
@@ -68,7 +67,6 @@ export function OrderBuilder({
       breakfast: 0,
       weekMeals: [],
       breakfastMeals: [],
-      pickup: { slotIso: pickupSlots[0]?.slotIso ?? "" },
       payment: "stripe",
       notes: "",
     },
@@ -85,11 +83,13 @@ export function OrderBuilder({
   }, [values]);
 
   const planMealCount = useMemo(
-    () => PLANS.find((p) => p.id === values.plan)?.meals ?? 0,
+    () => PLANS.find((p) => p.id === values.plan) ?? null,
     [values.plan],
   );
+  const planMealMin = planMealCount?.meals ?? 0;
+  const planMealMax = planMealCount?.mealsMax ?? 0;
 
-  // Reset weekMeals when style changes or plan target shrinks below current count.
+  // Reset weekMeals when style changes or trim if plan max shrinks below current count.
   const lastStyleRef = useRef(values.style);
   const lastPlanRef = useRef(values.plan);
   useEffect(() => {
@@ -101,13 +101,13 @@ export function OrderBuilder({
     if (lastPlanRef.current !== values.plan) {
       lastPlanRef.current = values.plan;
       const current = form.getValues("weekMeals");
-      if (current.length > planMealCount) {
-        form.setValue("weekMeals", current.slice(0, planMealCount), {
+      if (current.length > planMealMax) {
+        form.setValue("weekMeals", current.slice(0, planMealMax), {
           shouldValidate: false,
         });
       }
     }
-  }, [values.style, values.plan, planMealCount, form]);
+  }, [values.style, values.plan, planMealMax, form]);
 
   async function onSubmit(input: OrderInput) {
     setSubmitting(true);
@@ -202,8 +202,8 @@ export function OrderBuilder({
 
         <Section
           eyebrow="Step 03"
-          title={`Pick your ${planMealCount} meals`}
-          subtitle="Use + and − to set how many of each you want this week. Add beef or premium toppings on the meals that allow it."
+          title={`Pick ${planMealMin}–${planMealMax} meals`}
+          subtitle={`The plan starts at ${planMealMin}. You can stack on extras up to ${planMealMax} at the same per-meal price. Add beef or premium toppings on the meals that allow it.`}
         >
           {form.formState.errors.weekMeals?.message ? (
             <p className="mb-4 font-sans text-sm text-orange">
@@ -213,7 +213,8 @@ export function OrderBuilder({
           <WeekMealPicker
             meals={meals}
             style={values.style}
-            target={planMealCount}
+            min={planMealMin}
+            max={planMealMax}
             picks={values.weekMeals}
             onChange={(next) =>
               form.setValue("weekMeals", next, {
@@ -303,30 +304,18 @@ export function OrderBuilder({
 
         <Section
           eyebrow="Step 06"
-          title="Pick a pickup time"
-          subtitle="Saturday morning at the kitchen · we text you when your bag is ready"
+          title="Pickup"
+          subtitle="No appointment · come when you can"
         >
-          <fieldset className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
-            <legend className="sr-only">Pickup time</legend>
-            {pickupSlots.map((slot) => (
-              <RadioCard
-                key={slot.slotIso}
-                name="pickup"
-                value={slot.slotIso}
-                checked={values.pickup.slotIso === slot.slotIso}
-                onChange={() =>
-                  form.setValue(
-                    "pickup",
-                    { slotIso: slot.slotIso },
-                    { shouldDirty: true },
-                  )
-                }
-                title={slot.timeLabel}
-                detail={slot.dayLabel}
-                compact
-              />
-            ))}
-          </fieldset>
+          <div className="bg-warm-white border-2 border-navy px-5 sm:px-6 py-4 sm:py-5">
+            <p className="font-display tracking-tight uppercase text-navy text-2xl sm:text-3xl leading-none">
+              {PICKUP_LABEL}
+            </p>
+            <p className="mt-2 font-sans text-sm sm:text-base text-navy/70 leading-relaxed">
+              Pick up at the kitchen any time during the window. We text you
+              once your bag is ready.
+            </p>
+          </div>
         </Section>
 
         <Section eyebrow="Step 07" title="How are you paying?">
@@ -573,22 +562,21 @@ function SummaryPanel({
         Your order
       </p>
       <p className="mt-2 font-display tracking-tight uppercase text-3xl sm:text-4xl leading-[0.9]">
-        {plan?.label} · {plan?.meals} meals
+        {plan?.label} · {plan?.meals}–{plan?.mealsMax} meals
         <br />
         <span className="text-gold">{STYLE_LABEL[values.style]}</span>
       </p>
 
       <dl className="mt-6 space-y-3 font-sans text-sm">
-        <Row label="Plan" value={plan ? `${plan.meals} meals` : "—"} />
+        <Row
+          label="Plan range"
+          value={plan ? `${plan.meals}–${plan.mealsMax} meals` : "—"}
+        />
         <Row
           label="Per meal"
           value={
             plan
-              ? formatUsd(
-                  cutoffActive
-                    ? plan.perMealCents.promo
-                    : plan.perMealCents.default,
-                )
+              ? formatUsd(perMealCentsFor(plan, values.style, cutoffActive))
               : "—"
           }
         />
@@ -598,10 +586,10 @@ function SummaryPanel({
             value={formatUsd(breakfastDef.totalCents)}
           />
         ) : null}
-        {values.weekMeals.length > 0 ? (
+        {plan ? (
           <Row
-            label={`Meals picked`}
-            value={`${values.weekMeals.length} / ${plan?.meals ?? 0}`}
+            label="Meals picked"
+            value={`${values.weekMeals.length || plan.meals} / ${plan.meals}–${plan.mealsMax}`}
           />
         ) : null}
         <div className="border-t border-warm-white/15 pt-3 space-y-2">
@@ -622,9 +610,11 @@ function SummaryPanel({
       </div>
 
       <p className="mt-4 font-sans text-xs text-warm-white/65 leading-relaxed">
-        {cutoffActive
-          ? "Cutoff promo locked in. Orders placed after Thursday 3pm CT roll to next week's pricing."
-          : "Cutoff has passed for this week. Default pricing applies."}
+        {values.style === "balanced"
+          ? "Balanced is always at promo pricing — standard portions, lower per-meal cost."
+          : cutoffActive
+            ? "Cutoff promo locked in. Orders placed after Thursday 3pm CT roll to next week's pricing."
+            : "Cutoff has passed for this week. Default pricing applies."}
       </p>
     </div>
   );

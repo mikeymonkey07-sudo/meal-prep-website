@@ -8,7 +8,10 @@ export type AddonId = "beef" | "premium";
 export type PlanDef = {
   id: PlanTier;
   label: string;
+  /** Base meal count. The headline number on the flyer. */
   meals: number;
+  /** Maximum meals you can stack onto this plan in the picker. */
+  mealsMax: number;
   perMealCents: { default: number; promo: number };
   badge?: "most_popular" | "best_value";
   pitch: string;
@@ -20,6 +23,7 @@ export const PLANS: readonly PlanDef[] = [
     id: "starter",
     label: "Starter",
     meals: 7,
+    mealsMax: 9,
     perMealCents: { default: 850, promo: 750 },
     pitch: "Best for trying us out",
     accentToken: "plan-starter",
@@ -28,6 +32,7 @@ export const PLANS: readonly PlanDef[] = [
     id: "core",
     label: "Core",
     meals: 10,
+    mealsMax: 13,
     perMealCents: { default: 800, promo: 700 },
     badge: "most_popular",
     pitch: "Best for consistency",
@@ -37,6 +42,7 @@ export const PLANS: readonly PlanDef[] = [
     id: "pro",
     label: "Pro",
     meals: 14,
+    mealsMax: 17,
     perMealCents: { default: 775, promo: 675 },
     badge: "best_value",
     pitch: "Best cost per meal",
@@ -89,12 +95,28 @@ export function isCutoffActive(now: Date = new Date()): boolean {
   return true;
 }
 
+/**
+ * Resolve the per-meal price for a given plan + style + cutoff state.
+ * Balanced is always promo-priced (standard portions, simpler cooking).
+ * Fat Loss / Power switch between promo and default based on the
+ * weekly Thursday cutoff.
+ */
+export function perMealCentsFor(
+  plan: PlanDef,
+  style: MealStyle,
+  promoActive: boolean,
+): number {
+  if (style === "balanced") return plan.perMealCents.promo;
+  return promoActive ? plan.perMealCents.promo : plan.perMealCents.default;
+}
+
 export function planTotalCents(
   plan: PlanDef,
-  opts: { promo: boolean } = { promo: false },
+  count: number,
+  style: MealStyle,
+  promoActive: boolean,
 ): number {
-  const per = opts.promo ? plan.perMealCents.promo : plan.perMealCents.default;
-  return per * plan.meals;
+  return perMealCentsFor(plan, style, promoActive) * count;
 }
 
 export function formatUsd(cents: number): string {
@@ -105,4 +127,16 @@ export function formatUsd(cents: number): string {
 
 export function formatPerMealRange(plan: PlanDef): string {
   return `${formatUsd(plan.perMealCents.promo)}–${formatUsd(plan.perMealCents.default)}`;
+}
+
+/**
+ * Per-meal label for a given style: a single price for Balanced
+ * (always promo) and a range for Fat Loss / Power.
+ */
+export function formatPerMealForStyle(
+  plan: PlanDef,
+  style: MealStyle,
+): string {
+  if (style === "balanced") return formatUsd(plan.perMealCents.promo);
+  return formatPerMealRange(plan);
 }

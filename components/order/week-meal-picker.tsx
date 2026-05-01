@@ -13,13 +13,15 @@ export function WeekMealPicker({
   meals,
   style,
   picks,
-  target,
+  min,
+  max,
   onChange,
 }: {
   meals: Meal[];
   style: MealStyle;
   picks: Pick[];
-  target: number;
+  min: number;
+  max: number;
   onChange: (next: Pick[]) => void;
 }) {
   const grouped = useMemo(() => {
@@ -33,8 +35,10 @@ export function WeekMealPicker({
   }, [picks]);
 
   const total = picks.length;
-  const remaining = Math.max(target - total, 0);
-  const ratio = target > 0 ? Math.min(total / target, 1) : 0;
+  const remainingToMin = Math.max(min - total, 0);
+  const remainingToMax = Math.max(max - total, 0);
+  const ratio = max > 0 ? Math.min(total / max, 1) : 0;
+  const inRange = total >= min && total <= max;
 
   const available = meals.filter((m) => m.availableInStyles.includes(style));
 
@@ -47,7 +51,7 @@ export function WeekMealPicker({
   }
 
   function inc(meal: Meal) {
-    if (remaining === 0) return;
+    if (remainingToMax === 0) return;
     const cur = grouped.get(meal.slug);
     rebuild(meal.slug, (cur?.qty ?? 0) + 1, cur?.addons ?? []);
   }
@@ -68,6 +72,8 @@ export function WeekMealPicker({
     rebuild(meal.slug, cur.qty, next);
   }
 
+  const minRatio = max > 0 ? min / max : 0;
+
   return (
     <div className="space-y-6">
       <div className="bg-warm-white border-2 border-navy px-5 sm:px-6 py-4 flex items-center gap-4 sm:gap-6">
@@ -77,19 +83,26 @@ export function WeekMealPicker({
         />
         <div className="flex-1 min-w-0">
           <p className="font-display tracking-tight uppercase text-navy text-base sm:text-lg leading-none">
-            {STYLE_LABEL[style]} · pick {target}
+            {STYLE_LABEL[style]} · pick {min} to {max}
           </p>
           <div className="mt-2 h-2 w-full bg-border-soft relative overflow-hidden">
             <div
               aria-hidden
-              className="absolute inset-y-0 left-0 bg-orange transition-[width] duration-300"
+              className={`absolute inset-y-0 left-0 transition-[width] duration-300 ${inRange ? "bg-style-fat-loss" : "bg-orange"}`}
               style={{ width: `${ratio * 100}%` }}
+            />
+            <span
+              aria-hidden
+              className="absolute inset-y-0 w-px bg-navy/40"
+              style={{ left: `${minRatio * 100}%` }}
             />
           </div>
         </div>
         <p className="font-display tracking-tight uppercase text-navy text-2xl sm:text-3xl leading-none whitespace-nowrap">
           {total}{" "}
-          <span className="text-navy/40 text-base sm:text-lg">/ {target}</span>
+          <span className="text-navy/40 text-base sm:text-lg">
+            / {min}–{max}
+          </span>
         </p>
       </div>
 
@@ -170,7 +183,7 @@ export function WeekMealPicker({
                       <button
                         type="button"
                         onClick={() => inc(meal)}
-                        disabled={remaining === 0}
+                        disabled={remainingToMax === 0}
                         aria-label={`Add one ${meal.name}`}
                         className="px-3 py-2 text-navy hover:bg-navy hover:text-warm-white transition-colors disabled:opacity-30 disabled:pointer-events-none"
                       >
@@ -185,13 +198,19 @@ export function WeekMealPicker({
         })}
       </ul>
 
-      {remaining > 0 ? (
+      {total < min ? (
         <p className="font-sans text-sm text-navy/65">
-          {remaining} more to go.
+          {min - total} more to reach the {min}-meal minimum. You can stack up
+          to {max} total.
+        </p>
+      ) : remainingToMax > 0 ? (
+        <p className="font-sans text-sm text-style-fat-loss">
+          {total} meals locked in · room for {remainingToMax} more if you want
+          to stack up.
         </p>
       ) : (
         <p className="font-sans text-sm text-style-fat-loss">
-          All set · {target} meals locked in.
+          Maxed out at {max} meals. Lower one to swap.
         </p>
       )}
     </div>

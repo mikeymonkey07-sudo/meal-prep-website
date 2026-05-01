@@ -1,9 +1,10 @@
 import Link from "next/link";
 import { CheckCircle2, ArrowRight } from "lucide-react";
+import { PICKUP_LABEL } from "@/lib/pickup";
 
 export const metadata = {
   title: "Order placed · Good Eats",
-  description: "Your Good Eats order is in. Pickup Saturday morning.",
+  description: `Your Good Eats order is in. Pickup ${PICKUP_LABEL}.`,
 };
 
 export default async function OrderSuccessPage({
@@ -27,14 +28,14 @@ export default async function OrderSuccessPage({
             We got it.
           </h1>
           <p className="mt-6 font-accent text-orange text-4xl sm:text-5xl rotate-[-2deg] origin-left inline-block">
-            see you saturday.
+            see you sunday.
           </p>
 
           <p className="mt-10 max-w-lg font-sans text-base sm:text-lg leading-relaxed text-navy/80">
-            Your bag is on the prep list. We text you Saturday morning when
-            it&apos;s ready for pickup. If you paid online, you&apos;re all
-            set. If you picked pay-on-pickup, bring cash or have Cash App
-            ready.
+            Your bag is on the prep list. We text you Sunday morning when
+            it&apos;s ready for pickup. Stop in any time between 7am and 5pm.
+            If you paid online, you&apos;re all set. If you picked
+            pay-on-pickup, bring cash or have Cash App ready.
           </p>
 
           <div className="mt-10 flex flex-col sm:flex-row sm:items-center gap-5 sm:gap-8">
@@ -66,21 +67,25 @@ export default async function OrderSuccessPage({
             </p>
 
             <ul className="mt-8 space-y-4 font-sans text-sm">
-              <Step n="01" title="Now" body="Confirmation email + SMS to the kitchen." />
+              <Step
+                n="01"
+                title="Now"
+                body="SMS confirmation to your phone and to the kitchen."
+              />
               <Step
                 n="02"
-                title="Friday"
-                body="We prep your meals fresh in our kitchen."
+                title="Saturday"
+                body="We prep your meals fresh in the kitchen."
               />
               <Step
                 n="03"
-                title="Saturday"
-                body="We text you when your bag is ready. Pickup at the kitchen."
+                title="Sunday 7am–5pm"
+                body="We text when your bag is ready. Stop in any time in the window."
               />
             </ul>
 
             <p className="mt-8 font-sans text-xs text-navy/55 leading-relaxed border-t border-border-soft pt-5">
-              Need to change something? Reply to the confirmation email and
+              Need to change something? Reply to the confirmation SMS and
               we&apos;ll sort it out.
             </p>
           </div>

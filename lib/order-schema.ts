@@ -27,10 +27,6 @@ export const mealPickSchema = z.object({
   addons: z.array(addonSchema),
 });
 
-export const pickupSlotSchema = z.object({
-  slotIso: z.string().datetime({ offset: true, message: "Pick a slot" }),
-});
-
 export const orderInputSchema = z
   .object({
     customer: customerSchema,
@@ -39,22 +35,21 @@ export const orderInputSchema = z
     breakfast: breakfastTierSchema,
     weekMeals: z.array(mealPickSchema),
     breakfastMeals: z.array(mealPickSchema),
-    pickup: pickupSlotSchema,
     payment: paymentMethodSchema,
     notes: z.string().max(500).optional(),
   })
   .superRefine((val, ctx) => {
     const plan = PLANS.find((p) => p.id === val.plan);
     if (!plan) return;
-    if (val.weekMeals.length !== plan.meals) {
+    const count = val.weekMeals.length;
+    if (count < plan.meals || count > plan.mealsMax) {
       ctx.addIssue({
         code: z.ZodIssueCode.custom,
         path: ["weekMeals"],
-        message: `Pick exactly ${plan.meals} meals for the ${plan.label} plan.`,
+        message: `Pick between ${plan.meals} and ${plan.mealsMax} meals for the ${plan.label} plan.`,
       });
     }
     // breakfastMeals validation deferred — owner will supply breakfast options.
-    // For now, breakfastMeals can stay empty even if breakfast count > 0.
   });
 
 export type OrderInput = z.infer<typeof orderInputSchema>;

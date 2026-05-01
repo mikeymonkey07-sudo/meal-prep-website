@@ -1,13 +1,12 @@
 import { CutoffStrip } from "@/components/brand/cutoff-strip";
 import { OrderBuilder } from "@/components/order/order-builder";
 import { currentWeek } from "@/lib/meals";
-import { upcomingPickupSlots } from "@/lib/pickup-slots";
+import { PICKUP_LABEL } from "@/lib/pickup";
 import type { MealStyle, PlanTier } from "@/lib/pricing";
 
 export const metadata = {
   title: "Order This Week · Good Eats",
-  description:
-    "Pick a style, pick a plan, pick up Saturday. Pay online or pay on pickup.",
+  description: `Pick a style, pick a plan, pick up ${PICKUP_LABEL}. Pay online or pay on pickup.`,
 };
 
 const STYLES: MealStyle[] = ["balanced", "fat_loss", "power"];
@@ -28,8 +27,6 @@ export default async function OrderPage({
     ? (styleParam as MealStyle)
     : undefined;
 
-  const slots = upcomingPickupSlots();
-
   return (
     <>
       <section className="bg-bg">
@@ -43,7 +40,7 @@ export default async function OrderPage({
             </h1>
           </div>
           <p className="lg:col-span-3 font-sans text-base leading-relaxed text-navy/75 max-w-md lg:justify-self-end">
-            Total updates as you go. Pickup is Saturday morning at the kitchen.
+            Total updates as you go. Pickup is {PICKUP_LABEL} at the kitchen.
           </p>
         </div>
       </section>
@@ -53,7 +50,6 @@ export default async function OrderPage({
       <OrderBuilder
         initialPlan={initialPlan}
         initialStyle={initialStyle}
-        pickupSlots={slots}
         meals={currentWeek.meals}
       />
     </>

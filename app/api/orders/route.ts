@@ -2,16 +2,12 @@ import { NextResponse } from "next/server";
 import { ulid } from "ulid";
 import { computeOrderTotals } from "@/lib/order-totals";
 import { orderInputSchema } from "@/lib/order-schema";
-import {
-  customerEmailBody,
-  ownerSmsBody,
-  pickupLabelFromIso,
-} from "@/lib/order-messages";
-import { sendCustomerEmail } from "@/lib/resend";
-import { sendOwnerSms } from "@/lib/twilio";
+import { customerSmsBody, ownerSmsBody } from "@/lib/order-messages";
+import { sendCustomerSms, sendOwnerSms } from "@/lib/twilio";
 import { getStripe, isStripeConfigured } from "@/lib/stripe";
 import { PLANS } from "@/lib/pricing";
 import { STYLE_LABEL } from "@/lib/meals";
+import { PICKUP_LABEL } from "@/lib/pickup";
 
 export const runtime = "nodejs";
 
@@ -41,7 +37,6 @@ export async function POST(req: Request) {
   }
 
   const orderId = ulid();
-  const pickupLabel = pickupLabelFromIso(input.pickup.slotIso);
 
   if (input.payment === "stripe") {
     if (!isStripeConfigured()) {
@@ -61,7 +56,7 @@ export async function POST(req: Request) {
       "http://localhost:3000";
 
     const plan = PLANS.find((p) => p.id === input.plan);
-    const description = `${plan?.label} · ${plan?.meals} meals · ${STYLE_LABEL[input.style]} · pickup ${pickupLabel}`;
+    const description = `${plan?.label} · ${plan?.meals} meals · ${STYLE_LABEL[input.style]} · pickup ${PICKUP_LABEL}`;
 
     const session = await stripe.checkout.sessions.create({
       mode: "payment",
@@ -87,7 +82,6 @@ export async function POST(req: Request) {
         plan: input.plan,
         style: input.style,
         breakfast: String(input.breakfast),
-        pickupSlot: input.pickup.slotIso,
         customerName: input.customer.name,
         customerPhone: input.customer.phone,
         notes: input.notes ?? "",
@@ -97,25 +91,15 @@ export async function POST(req: Request) {
     return NextResponse.json({ orderId, checkoutUrl: session.url });
   }
 
-  // pay_on_pickup — fire SMS + email immediately
+  // pay_on_pickup — fire owner + customer SMS immediately
   await Promise.allSettled([
     sendOwnerSms(
-      ownerSmsBody({
-        orderId,
-        input,
-        totalCents: totals.totalCents,
-        pickupLabel,
-      }),
+      ownerSmsBody({ orderId, input, totalCents: totals.totalCents }),
     ),
-    sendCustomerEmail({
-      to: input.customer.email,
-      ...customerEmailBody({
-        orderId,
-        input,
-        totalCents: totals.totalCents,
-        pickupLabel,
-      }),
-    }),
+    sendCustomerSms(
+      input.customer.phone,
+      customerSmsBody({ orderId, input, totalCents: totals.totalCents }),
+    ),
   ]);
 
   return NextResponse.json({

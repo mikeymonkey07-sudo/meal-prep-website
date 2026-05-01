@@ -5,7 +5,7 @@ import { currentWeek } from "@/lib/meals";
 export const metadata = {
   title: "This Week's Menu · Good Eats",
   description:
-    "Fresh, never-frozen meals made weekly. Pick a style and pick up Saturday.",
+    "Fresh, never-frozen meals made weekly. Pick a style and pick up Sunday 7am–5pm.",
 };
 
 export default function MenuPage() {

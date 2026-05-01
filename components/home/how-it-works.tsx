@@ -17,8 +17,8 @@ const STEPS = [
   },
   {
     n: "03",
-    title: "Pick up Saturday",
-    body: "We prep on Friday and pickup starts Saturday morning. We text you when your bag is ready. Pay online or pay on pickup · your call.",
+    title: "Pick up Sunday",
+    body: "We prep on Saturday and pickup runs Sunday 7am to 5pm at the kitchen. Stop in any time in the window. Pay online or pay on pickup · your call.",
     accentToken: "pro" as const,
   },
 ];

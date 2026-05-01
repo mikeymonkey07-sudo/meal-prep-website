@@ -65,7 +65,7 @@ export function MenuExplorer({ meals }: { meals: Meal[] }) {
             />
           ))}
           <span className="ml-auto hidden sm:inline font-sans text-[11px] tracking-[0.28em] uppercase text-navy/55">
-            Pickup Saturday morning
+            Pickup Sunday 7am–5pm
           </span>
         </div>
       </nav>

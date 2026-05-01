@@ -3,6 +3,7 @@ import {
   BREAKFAST_TIERS,
   PLANS,
   isCutoffActive,
+  perMealCentsFor,
   type BreakfastTier,
 } from "@/lib/pricing";
 import type { OrderInput, OrderTotals } from "@/lib/order-schema";
@@ -16,8 +17,14 @@ export function computeOrderTotals(
   const plan = PLANS.find((p) => p.id === input.plan);
   if (!plan) throw new Error(`Unknown plan: ${input.plan}`);
 
-  const planCents =
-    (promo ? plan.perMealCents.promo : plan.perMealCents.default) * plan.meals;
+  // Charge per actual meals picked (within plan range), at the
+  // style-aware per-meal rate. Until the picker has anything in it,
+  // fall back to the plan's base count so the summary panel shows a
+  // running total before the customer touches the picker.
+  const mealCount =
+    input.weekMeals.length > 0 ? input.weekMeals.length : plan.meals;
+  const perMeal = perMealCentsFor(plan, input.style, promo);
+  const planCents = perMeal * mealCount;
 
   const breakfastCents =
     input.breakfast === 0

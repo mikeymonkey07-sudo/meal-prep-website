@@ -12,19 +12,30 @@ function client(): Twilio | null {
   return _client;
 }
 
-export async function sendOwnerSms(body: string): Promise<{ ok: boolean; reason?: string }> {
+async function send(
+  to: string | undefined,
+  body: string,
+  who: string,
+): Promise<{ ok: boolean; reason?: string }> {
   const c = client();
   const from = process.env.TWILIO_FROM_NUMBER;
-  const to = process.env.TWILIO_DAD_NUMBER;
   if (!c || !from || !to) {
-    console.warn("[twilio] missing env, skipping SMS");
+    console.warn(`[twilio] missing env or recipient, skipping ${who} SMS`);
     return { ok: false, reason: "missing-env" };
   }
   try {
     await c.messages.create({ body, from, to });
     return { ok: true };
   } catch (err) {
-    console.error("[twilio] send failed", err);
+    console.error(`[twilio] ${who} send failed`, err);
     return { ok: false, reason: "send-failed" };
   }
+}
+
+export function sendOwnerSms(body: string) {
+  return send(process.env.TWILIO_DAD_NUMBER, body, "owner");
+}
+
+export function sendCustomerSms(toRaw: string, body: string) {
+  return send(toRaw.replace(/[^+\d]/g, "") || undefined, body, "customer");
 }
