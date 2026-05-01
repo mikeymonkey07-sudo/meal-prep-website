@@ -1,20 +1,22 @@
 import { CutoffStrip } from "@/components/brand/cutoff-strip";
 import { About } from "@/components/home/about";
+import { BreakfastTiers } from "@/components/home/breakfast-tiers";
 import { Hero } from "@/components/home/hero";
-import { HowItWorks } from "@/components/home/how-it-works";
-import { PillarTrio } from "@/components/home/pillar-trio";
+import { HeroPillarStrip } from "@/components/home/hero-pillar-strip";
+import { MealStyles } from "@/components/home/meal-styles";
 import { PlanTiers } from "@/components/home/plan-tiers";
-import { ThisWeekPeek } from "@/components/home/this-week-peek";
+import { SurchargeNote } from "@/components/home/surcharge-note";
 
 export default function Home() {
   return (
     <>
       <Hero />
+      <HeroPillarStrip />
       <CutoffStrip />
-      <PillarTrio />
-      <ThisWeekPeek />
-      <HowItWorks />
+      <MealStyles />
       <PlanTiers />
+      <BreakfastTiers />
+      <SurchargeNote />
       <About />
     </>
   );

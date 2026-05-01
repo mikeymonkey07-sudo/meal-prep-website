@@ -34,8 +34,8 @@ export function PlanTiers() {
       <Reveal className="px-6 sm:px-10 lg:px-16 pt-20 sm:pt-24 lg:pt-28 pb-20 sm:pb-24 lg:pb-32">
         <div className="grid lg:grid-cols-12 gap-y-6 items-end mb-12 sm:mb-16">
           <div className="lg:col-span-8">
-            <p className="font-sans text-[11px] sm:text-xs tracking-[0.34em] uppercase text-navy/65 mb-4">
-              Choose your week plan
+            <p className="font-sans text-[11px] sm:text-xs tracking-[0.34em] uppercase text-orange mb-4">
+              Step 02 · Choose your week plan
             </p>
             <h2
               id="plans-heading"
