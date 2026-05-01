@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { Reveal } from "@/components/motion/reveal";
 
 const STEPS = [
   {
@@ -40,7 +41,7 @@ export function HowItWorks() {
       aria-labelledby="how-it-works-heading"
       className="bg-navy text-warm-white relative overflow-hidden"
     >
-      <div className="px-6 sm:px-10 lg:px-16 pt-20 sm:pt-24 lg:pt-28 pb-20 sm:pb-24 lg:pb-32">
+      <Reveal className="px-6 sm:px-10 lg:px-16 pt-20 sm:pt-24 lg:pt-28 pb-20 sm:pb-24 lg:pb-32">
         <div className="grid lg:grid-cols-12 gap-y-6 items-end mb-14 sm:mb-20">
           <div className="lg:col-span-8">
             <p className="font-sans text-[11px] sm:text-xs tracking-[0.34em] uppercase text-warm-white/55 mb-4">
@@ -132,7 +133,7 @@ export function HowItWorks() {
             <ArrowRight aria-hidden className="h-5 w-5" strokeWidth={2.5} />
           </Link>
         </div>
-      </div>
+      </Reveal>
     </section>
   );
 }

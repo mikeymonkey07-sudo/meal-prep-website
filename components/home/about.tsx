@@ -1,3 +1,5 @@
+import { Reveal } from "@/components/motion/reveal";
+
 const STATS = [
   { value: "2017", label: "Est." },
   { value: "8 yrs", label: "Cooking" },
@@ -11,7 +13,7 @@ export function About() {
       aria-labelledby="about-heading"
       className="bg-bg relative"
     >
-      <div className="px-6 sm:px-10 lg:px-16 pt-20 sm:pt-24 lg:pt-28 pb-20 sm:pb-24 lg:pb-28">
+      <Reveal className="px-6 sm:px-10 lg:px-16 pt-20 sm:pt-24 lg:pt-28 pb-20 sm:pb-24 lg:pb-28">
         <div className="grid lg:grid-cols-12 gap-y-12 lg:gap-x-12 items-start">
           <figure className="lg:col-span-5 relative">
             <div
@@ -75,7 +77,7 @@ export function About() {
             </dl>
           </div>
         </div>
-      </div>
+      </Reveal>
     </section>
   );
 }

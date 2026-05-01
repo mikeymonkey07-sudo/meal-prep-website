@@ -27,6 +27,9 @@
   --color-ink: #00122a;
   --color-muted-ink: #6b7280;
 
+  /* Custom keyframes */
+  --animate-marquee: marquee 32s linear infinite;
+
   /* Fonts — wired from next/font/google in app/layout.tsx */
   --font-sans: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-display), "Bebas Neue", "Archivo Black", sans-serif;
@@ -84,6 +87,15 @@
   --radius: 0.625rem;
 }
 
+@keyframes marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
@@ -98,5 +110,11 @@
   ::selection {
     background-color: var(--color-orange);
     color: var(--color-warm-white);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .animate-marquee {
+      animation: none !important;
+    }
   }
 }

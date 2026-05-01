@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { MealPlate } from "@/components/meal/meal-plate";
+import { Reveal } from "@/components/motion/reveal";
 import { currentWeek } from "@/lib/meals";
 import type { MealStyle } from "@/lib/pricing";
 
@@ -24,7 +25,7 @@ export function ThisWeekPeek() {
       aria-labelledby="this-week-heading"
       className="bg-bg relative"
     >
-      <div className="px-6 sm:px-10 lg:px-16 pt-20 sm:pt-24 lg:pt-28 pb-20 sm:pb-24">
+      <Reveal className="px-6 sm:px-10 lg:px-16 pt-20 sm:pt-24 lg:pt-28 pb-20 sm:pb-24">
         <div className="grid lg:grid-cols-12 gap-y-8 items-end mb-14 sm:mb-20">
           <div className="lg:col-span-8">
             <p className="font-sans text-[11px] sm:text-xs tracking-[0.34em] uppercase text-navy/65 mb-4">
@@ -76,7 +77,7 @@ export function ThisWeekPeek() {
           <span>Same protein, three style swaps · sides change with the goal</span>
           <span aria-hidden className="block h-px w-10 bg-navy/30" />
         </div>
-      </div>
+      </Reveal>
     </section>
   );
 }

@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { CountUp } from "@/components/motion/count-up";
+import { Reveal } from "@/components/motion/reveal";
 import {
   PLANS,
   formatPerMealRange,
@@ -29,7 +31,7 @@ export function PlanTiers() {
       aria-labelledby="plans-heading"
       className="bg-bg relative"
     >
-      <div className="px-6 sm:px-10 lg:px-16 pt-20 sm:pt-24 lg:pt-28 pb-20 sm:pb-24 lg:pb-32">
+      <Reveal className="px-6 sm:px-10 lg:px-16 pt-20 sm:pt-24 lg:pt-28 pb-20 sm:pb-24 lg:pb-32">
         <div className="grid lg:grid-cols-12 gap-y-6 items-end mb-12 sm:mb-16">
           <div className="lg:col-span-8">
             <p className="font-sans text-[11px] sm:text-xs tracking-[0.34em] uppercase text-navy/65 mb-4">
@@ -57,7 +59,7 @@ export function PlanTiers() {
             </li>
           ))}
         </ol>
-      </div>
+      </Reveal>
     </section>
   );
 }
@@ -93,7 +95,10 @@ function PlanCard({ plan }: { plan: PlanDef }) {
           aria-label={`${plan.meals} meals`}
           className="font-display tracking-tighter leading-[0.85] text-navy text-[8rem] sm:text-[9.5rem] xl:text-[11rem] mt-3"
         >
-          {plan.meals}
+          <CountUp
+            value={plan.meals}
+            ariaLabel={`${plan.meals} meals`}
+          />
         </p>
         <p className="font-sans text-[11px] tracking-[0.34em] uppercase text-navy/65 mt-3">
           Meals per week

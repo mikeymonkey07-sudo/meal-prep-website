@@ -1,3 +1,5 @@
+import { Reveal } from "@/components/motion/reveal";
+
 const PILLARS = [
   {
     n: "01",
@@ -28,7 +30,7 @@ export function PillarTrio() {
       aria-labelledby="pillars-heading"
       className="bg-navy text-warm-white relative overflow-hidden"
     >
-      <div className="px-6 sm:px-10 lg:px-16 py-16 sm:py-20 lg:py-28">
+      <Reveal className="px-6 sm:px-10 lg:px-16 py-16 sm:py-20 lg:py-28">
         <div className="flex items-baseline justify-between gap-6 mb-12 sm:mb-16">
           <p
             id="pillars-heading"
@@ -78,7 +80,7 @@ export function PillarTrio() {
             </li>
           ))}
         </ol>
-      </div>
+      </Reveal>
     </section>
   );
 }
