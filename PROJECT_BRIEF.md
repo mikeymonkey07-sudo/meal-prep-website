@@ -154,9 +154,32 @@ Provide a populated `.env.example` with these keys empty.
 - Past order history for customers
 - Loyalty / referrals
 - Subscriptions (recurring weekly orders) — flag as "phase 2"
-- Multiple pickup locations
 - Inventory / sold-out tracking
 - Nutrition photo uploads (just text macros for now)
+
+---
+
+## Phase 2 / TODO
+
+- **Multi-location orders.** Good Eats has two kitchens —
+  **Brownsville** and **Harlingen**. Order builder needs a
+  location picker (radio between the two), and the order API
+  should route the owner SMS to that location's phone number
+  (replace single `TWILIO_DAD_NUMBER` with
+  `TWILIO_BROWNSVILLE_NUMBER` and `TWILIO_HARLINGEN_NUMBER`).
+  Pickup label should also show the picked location's address.
+  The customer SMS already covers the customer side.
+- **Hi-res flyer export** for the landing page. Current source
+  is ~1294×1998 and looks grainy at desktop widths; ask owner
+  for a 2x or 3x export (or original Canva/Photoshop file) to
+  re-crop and replace `public/flyer/good-eats-flyer.jpg`.
+- **Breakfast meal picker.** Schema and order builder reserve
+  breakfast slots, but the actual breakfast options menu hasn't
+  been provided yet. Wire it the same way as WeekMealPicker once
+  owner supplies the items + macros.
+- **Owner portrait** for the About section (placeholder card is
+  in place at `components/home/about.tsx`).
+- **Real Instagram handle and phone numbers** in `SiteFooter`.
 
 ---
 

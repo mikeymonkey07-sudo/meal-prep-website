@@ -129,6 +129,7 @@ export function FlyerLandingImage() {
           width={1294}
           height={1998}
           priority
+          quality={95}
           sizes="(min-width: 720px) 720px, 100vw"
           className="block w-full h-auto"
         />
@@ -138,19 +139,14 @@ export function FlyerLandingImage() {
             key={i}
             href={spot.href}
             aria-label={spot.label}
-            className="absolute group focus-visible:outline-2 focus-visible:outline-orange focus-visible:outline-offset-2"
+            className="absolute cursor-pointer focus-visible:outline-2 focus-visible:outline-orange focus-visible:outline-offset-2"
             style={{
               top: spot.top,
               left: spot.left,
               width: spot.width,
               height: spot.height,
             }}
-          >
-            <span
-              aria-hidden
-              className="absolute inset-0 rounded-sm bg-orange/0 ring-0 ring-orange transition-all duration-200 group-hover:bg-orange/10 group-hover:ring-2 group-active:bg-orange/20"
-            />
-          </Link>
+          />
         ))}
       </div>
 
