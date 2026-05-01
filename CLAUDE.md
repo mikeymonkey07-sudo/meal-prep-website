@@ -10,7 +10,7 @@ A production website for Good Eats meal preps. It must:
 
 1. Showcase the brand (not look generic).
 2. Display the **weekly menu** that rotates each week.
-3. Take **online orders** (meal style + plan tier + add-ons + pickup/delivery info).
+3. Take **online orders** (meal style + plan tier + add-ons + scheduled pickup time). **Pickup only — Good Eats does not deliver.**
 4. **Notify the owner via SMS** the moment an order is placed.
 5. **Email the customer** an order confirmation.
 6. Support **both online payment (Stripe)** *and* **pay-on-pickup (cash / Cash App)**, customer's choice.

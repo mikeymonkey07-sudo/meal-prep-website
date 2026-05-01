@@ -10,7 +10,7 @@ What we're building, what's in scope, what's not.
 - **Hero**: large meal photo, display headline pulled from flyer ("No cooking. No stress."), one primary CTA → "Order this week", one secondary → "See this week's menu".
 - **The Pillar Trio** (Fresh / Made / Built): lifted from the flyer.
 - **This Week's Peek**: 3–6 meals from the current weekly menu, each as a meal-plate card with style ring.
-- **How It Works**: 3 steps — Pick style → Pick plan → We deliver/you pickup. Use a non-generic layout (e.g. a vertical timeline, or a staggered grid — *not* three icon-cards in a row).
+- **How It Works**: 3 steps — Pick style → Pick plan → Pick up Saturday. Use a non-generic layout (e.g. a vertical timeline, or a staggered grid — *not* three icon-cards in a row). **Pickup only — Good Eats does not deliver.**
 - **Plan Tiers**: Starter / Core / Pro side-by-side. Big numerals. Tilted "Most Popular" ribbon on Core.
 - **Cutoff Strip**: full-bleed orange band, "ORDER BEFORE THURSDAY 3PM TO LOCK IN DISCOUNTED PRICING."
 - **About / Trust**: short paragraph about dad's kitchen, EST. 2017, real, owner-operated. One owner photo (when supplied).
@@ -28,7 +28,7 @@ The flow:
 3. **Add breakfast?** — 0 / 1 ($5.75) / 3 ($16.50) / 5 ($25 = $5 each).
 4. **Individual meals** — optional, choose specific meals from this week's menu, $8.25–$9.25 each. Beef +$0.50, Premium +$2 surcharges auto-applied per item.
 5. **Customer info** — name, phone, email.
-6. **Fulfillment** — pickup or delivery. If delivery, address. If pickup, choose a slot.
+6. **Pickup slot** — choose a pickup time from the available slots (pickup only — no delivery).
 7. **Payment method** — **Pay online (Stripe Checkout)** or **Pay on pickup (cash / Cash App)**.
 8. **Review & place order** — itemized summary, total, big confirm button.
 
@@ -49,8 +49,7 @@ Ordering should feel like a one-screen builder with collapsible sections rather 
 type MealStyle = 'balanced' | 'fat_loss' | 'power';
 type PlanTier  = 'starter' | 'core' | 'pro';      // 7 / 10 / 14 meals
 type BreakfastTier = 0 | 1 | 3 | 5;
-type Fulfillment = { type: 'pickup'; slotIso: string }
-                 | { type: 'delivery'; address: string };
+type PickupSlot = { slotIso: string };
 type PaymentMethod = 'stripe' | 'pay_on_pickup';
 
 type Order = {
@@ -61,7 +60,7 @@ type Order = {
   plan: PlanTier;
   breakfast: BreakfastTier;
   individualMeals: Array<{ slug: string; addons: ('beef'|'premium')[] }>;
-  fulfillment: Fulfillment;
+  pickup: PickupSlot;
   payment: PaymentMethod;
   totals: { subtotal: number; addons: number; total: number };  // cents
 };

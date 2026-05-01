@@ -47,7 +47,7 @@ export function SiteFooter() {
                   href="/order"
                   className="hover:text-gold transition-colors"
                 >
-                  Pickup &amp; Delivery
+                  Pickup Times
                 </Link>
               </li>
             </ul>

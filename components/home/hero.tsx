@@ -31,7 +31,8 @@ export function Hero() {
 
           <p className="mt-8 sm:mt-10 max-w-md font-sans text-base sm:text-lg leading-relaxed text-navy/80">
             Fresh, never-frozen meals made weekly in our kitchen. Built around
-            your goals · Balanced, Fat Loss, or Power. Pickup or delivery.
+            your goals · Balanced, Fat Loss, or Power. Order online, pick up
+            Saturday.
           </p>
 
           <div className="mt-8 sm:mt-10 flex flex-col sm:flex-row sm:items-center gap-5 sm:gap-8">

@@ -10,7 +10,7 @@ const PILLARS = [
     n: "02",
     label: "Made",
     sub: "Weekly",
-    body: "New menu every week. We prep on Sundays, pickup or delivery starts Monday.",
+    body: "New menu every week. We prep on Friday, pickups start Saturday morning.",
     accent: "bg-orange",
   },
   {
